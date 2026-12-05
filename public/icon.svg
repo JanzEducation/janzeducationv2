@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Janz Education">
+  <rect width="512" height="512" rx="96" fill="#1e3a8a" />
+  <rect x="36" y="36" width="440" height="440" rx="72" fill="none" stroke="#f59e0b" stroke-width="10" stroke-opacity="0.7" />
+  <path d="M128 192 L256 128 L384 192 L256 256 Z" fill="#f59e0b" />
+  <path d="M172 228 V302 C172 332 210 356 256 356 C302 356 340 332 340 302 V228 L256 270 Z" fill="#ffffff" />
+  <path d="M364 202 V304" stroke="#f59e0b" stroke-width="14" stroke-linecap="round" />
+  <circle cx="364" cy="316" r="14" fill="#f59e0b" />
+  <text x="256" y="424" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="800" font-size="64" letter-spacing="6">JANZ</text>
+</svg>

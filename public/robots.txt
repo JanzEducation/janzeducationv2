@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /admin
+Disallow: /login.html
+Disallow: /login
+Disallow: /test-player.html
+Disallow: /config.js
+Disallow: /README.md
+
+Sitemap: https://janzeducation.online/sitemap.xml

@@ -1,0 +1,6 @@
+{
+  "name": "Janz Education – Free Rajasthan Mock Tests & Updates",
+  "description": "Free mock tests, syllabus, and exam updates for Rajasthan Lab Assistant, RBSE, REET, BSTC, RUHS, and MMU Nursing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
