@@ -22,6 +22,10 @@ export const AboutPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
         '@type': 'EducationalOrganization',
         name: 'Janz Education',
         url: 'https://janzeducation.online',
+        founder: {
+          '@type': 'Person',
+          name: 'Mohammad Ayub Janz',
+        },
       },
     },
   });
@@ -83,6 +87,18 @@ export const AboutPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
               preparation articles tailored to the latest examination structure.
             </li>
           </ul>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="font-display text-xl font-bold text-slate-950 dark:text-white">
+            Founder
+          </h2>
+          <p>
+            Janz Education was founded and is independently maintained by{' '}
+            <strong>Mohammad Ayub Janz</strong>, dedicated to helping students across Rajasthan
+            prepare effectively for board and competitive examinations through structured, free
+            online mock tests and study updates.
+          </p>
         </section>
 
         <section className="space-y-2">

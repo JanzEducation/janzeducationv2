@@ -3,7 +3,6 @@ import { ArrowLeft, ArrowRight, ExternalLink, Search, Share2 } from 'lucide-reac
 import { BLOG_POSTS } from '../data/posts';
 import { useSEO } from '../hooks/useSEO';
 import { Language } from '../types';
-import { AdUnit } from './AdUnit';
 
 interface BlogUpdatesProps {
   slug?: string;
@@ -212,9 +211,6 @@ export const BlogUpdates: React.FC<BlogUpdatesProps> = ({
           </div>
         )}
 
-        {/* Top In-Article AdSense Unit */}
-        <AdUnit format="fluid" layout="in-article" />
-
         {/* Article Body Sections */}
         <div className="space-y-10">
           {activePost.sections.map((sec, idx) => (
@@ -297,15 +293,9 @@ export const BlogUpdates: React.FC<BlogUpdatesProps> = ({
                 </div>
               )}
               </section>
-              {idx === 1 && activePost.sections.length > 2 && (
-                <AdUnit format="fluid" layout="in-article" />
-              )}
             </React.Fragment>
           ))}
         </div>
-
-        {/* End-of-Article AdSense Unit */}
-        <AdUnit format="auto" />
 
         {/* Practice CTA */}
         <div className="mt-12 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -428,8 +418,6 @@ export const BlogUpdates: React.FC<BlogUpdatesProps> = ({
           </article>
         ))}
       </div>
-
-      <AdUnit format="auto" className="mt-10" />
     </div>
   );
 };

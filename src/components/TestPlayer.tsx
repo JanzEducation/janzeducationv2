@@ -25,7 +25,6 @@ import {
 import { db } from '../lib/firebase';
 import { useSEO } from '../hooks/useSEO';
 import { Language, LocalAttempt, MockTest, TestResult, UserProfile } from '../types';
-import { AdUnit } from './AdUnit';
 
 interface TestPlayerProps {
   testId: string;
@@ -930,9 +929,6 @@ export const TestPlayer: React.FC<TestPlayerProps> = ({
           </div>
         )}
       </section>
-
-      {/* AdSense Banner on Result Screen Only (Policy-Safe) */}
-      <AdUnit format="auto" />
 
       {/* Filterable Detailed Question Analysis */}
       <section className="space-y-5">
