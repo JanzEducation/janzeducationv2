@@ -2,8 +2,6 @@ import { initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 
-export const ADMIN_EMAIL = 'mdayubjanz@gmail.com';
-
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY || 'AIzaSyBj9hoeQ7H3HKsiDND4yW56x8hlwM1bsIw',
   authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || 'janzeducation.firebaseapp.com',

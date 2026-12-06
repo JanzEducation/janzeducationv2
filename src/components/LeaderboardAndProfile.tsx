@@ -44,17 +44,10 @@ export const LeaderboardPage: React.FC<LeaderboardProps> = ({
     async function fetchLeaderboard() {
       setLoading(true);
       try {
-        const [uSnap, rSnap] = await Promise.all([
-          getDocs(collection(db, 'users')),
-          getDocs(query(collection(db, 'results'), orderBy('timestamp', 'desc'))),
-        ]);
+        const rSnap = await getDocs(
+          query(collection(db, 'results'), orderBy('timestamp', 'desc'))
+        );
         if (!active) return;
-
-        const usersMap: Record<string, string> = {};
-        uSnap.forEach((d) => {
-          const u = d.data();
-          usersMap[d.id] = u.name || (u.email ? String(u.email).split('@')[0] : 'Student');
-        });
 
         const grouped = new Map<
           string,
@@ -66,7 +59,7 @@ export const LeaderboardPage: React.FC<LeaderboardProps> = ({
           if (selectedTestId !== 'ALL' && r.testId !== selectedTestId) return;
           const uid = r.userId || 'guest';
           const prev = grouped.get(uid) || {
-            name: r.userName || usersMap[uid] || 'Student',
+            name: r.userName || 'Student',
             attempts: 0,
             totalScore: 0,
             accSum: 0,

@@ -15,17 +15,28 @@ import { Language } from '../types';
 
 interface AuthPageProps {
   lang: Language;
+  redirectTo?: string;
   onNavigate: (path: string) => void;
   onNotify: (msg: string, type?: 'success' | 'error' | 'info') => void;
 }
 
-export const AuthPage: React.FC<AuthPageProps> = ({ lang, onNavigate, onNotify }) => {
+export const AuthPage: React.FC<AuthPageProps> = ({
+  lang,
+  redirectTo,
+  onNavigate,
+  onNotify,
+}) => {
   const [mode, setMode] = useState<'signin' | 'signup'>('signin');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  const safeRedirect =
+    redirectTo && redirectTo.startsWith('/') && !redirectTo.startsWith('//')
+      ? redirectTo
+      : '/dashboard.html';
 
   useSEO({
     title: 'Student Login | Janz Education',
@@ -57,7 +68,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ lang, onNavigate, onNotify }
         lang === 'hi' ? 'सफलतापूर्वक लॉगिन हो गया!' : 'Signed in successfully!',
         'success'
       );
-      onNavigate('/dashboard.html');
+      onNavigate(safeRedirect);
     } catch (err: unknown) {
       const code = (err as { code?: string })?.code;
       if (code !== 'auth/popup-closed-by-user') {
@@ -97,7 +108,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ lang, onNavigate, onNotify }
           'success'
         );
       }
-      onNavigate('/dashboard.html');
+      onNavigate(safeRedirect);
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Authentication failed';
       setErrorMsg(message);
@@ -300,6 +311,14 @@ export const AuthPage: React.FC<AuthPageProps> = ({ lang, onNavigate, onNotify }
 
         <p className="text-center text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
           By continuing, you agree to our{' '}
+          <button
+            type="button"
+            onClick={() => onNavigate('/terms.html')}
+            className="text-blue-900 dark:text-blue-400 font-semibold hover:underline"
+          >
+            Terms of Service
+          </button>{' '}
+          and{' '}
           <button
             type="button"
             onClick={() => onNavigate('/privacy.html')}

@@ -1,5 +1,4 @@
 import React from 'react';
-import { ExternalLink, Mail } from 'lucide-react';
 import { useSEO } from '../hooks/useSEO';
 import { Language } from '../types';
 
@@ -8,11 +7,11 @@ interface StaticPageProps {
   onNavigate: (path: string) => void;
 }
 
-export const AboutPage: React.FC<StaticPageProps> = ({ lang, onNavigate }) => {
+export const AboutPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
   useSEO({
-    title: 'About Janz Education – Founded by Mohammad Ayub Janz',
+    title: 'About Us | Janz Education',
     description:
-      'Learn about Janz Education, founded by Mohammad Ayub Janz from Balotra, Rajasthan, offering free mock tests and study materials for RBSE, Lab Assistant, REET, and BSTC.',
+      'Learn about Janz Education — an independent online learning and CBT mock test platform for Rajasthan competitive and board examination preparation.',
     path: '/about.html',
     jsonLd: {
       '@context': 'https://schema.org',
@@ -22,15 +21,7 @@ export const AboutPage: React.FC<StaticPageProps> = ({ lang, onNavigate }) => {
       mainEntity: {
         '@type': 'EducationalOrganization',
         name: 'Janz Education',
-        founder: {
-          '@type': 'Person',
-          name: 'Mohammad Ayub Janz',
-          homeLocation: {
-            '@type': 'Place',
-            name: 'Vadun Nadi Bhata, Balotra, Rajasthan, India',
-          },
-        },
-        email: 'janztales@gmail.com',
+        url: 'https://janzeducation.online',
       },
     },
   });
@@ -39,78 +30,96 @@ export const AboutPage: React.FC<StaticPageProps> = ({ lang, onNavigate }) => {
     <article className="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-8">
       <header className="pb-6 border-b border-slate-200 dark:border-slate-800 space-y-2">
         <p className="text-xs font-semibold text-blue-900 dark:text-blue-400">
-          {lang === 'hi' ? 'हमारे बारे में' : 'About Janz Education'}
+          About Janz Education
         </p>
         <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-950 dark:text-white">
-          {lang === 'hi'
-            ? 'राजस्थान के छात्रों के लिए निशुल्क व सटीक डिजिटल शिक्षण मंच'
-            : 'Empowering Students Across Rajasthan'}
+          Structured Online Mock Tests &amp; Exam Preparation
         </h1>
       </header>
 
       <div className="space-y-6 text-base text-slate-700 dark:text-slate-300 leading-relaxed">
         <p>
-          {lang === 'hi'
-            ? 'Janz Education एक समर्पित ऑनलाइन लर्निंग पोर्टल है जिसे विशेष रूप से राजस्थान बोर्ड और प्रतियोगी परीक्षाओं की तैयारी कर रहे छात्रों के लिए बनाया गया है।'
-            : 'Welcome to Janz Education, a dedicated online learning portal designed for students preparing for Rajasthan board and competitive examinations.'}
+          <strong>Janz Education</strong> is an independent online educational platform built for
+          students preparing for Rajasthan board and competitive examinations. We focus on making
+          structured, exam-oriented practice accessible from any mobile phone or computer without
+          barriers.
         </p>
 
         <section className="space-y-2">
           <h2 className="font-display text-xl font-bold text-slate-950 dark:text-white">
-            {lang === 'hi' ? 'हमारा उद्देश्य (Our Mission)' : 'Our Mission'}
+            Our Mission
           </h2>
           <p>
-            {lang === 'hi'
-              ? 'हमारा लक्ष्य स्पष्ट है: हर छात्र तक गुणवत्तापूर्ण, सिलेबस-आधारित और 100% निशुल्क मॉक टेस्ट, टेस्ट सीरीज़ और समय पर सटीक परीक्षा अपडेट्स पहुँचाना — चाहे वह Lab Assistant, RBSE, REET, BSTC, RUHS या MMU Nursing की तैयारी कर रहा हो।'
-              : 'Our core objective is to provide high-quality, accessible, and syllabus-oriented free mock tests, detailed test series, and verified exam updates for RBSE, Lab Assistant, REET, BSTC, RUHS, and MMU Nursing.'}
+            Our mission is to provide accurate, syllabus-aligned mock test series and timely exam
+            updates so aspirants can measure their readiness in real exam conditions. Whether you
+            are preparing for Rajasthan Lab Assistant, RBSE Board Exams, REET, BSTC, RUHS, or MMU
+            B.Sc Nursing, Janz Education organizes every subject into clear, easy-to-navigate
+            categories.
           </p>
         </section>
 
         <section className="space-y-2">
           <h2 className="font-display text-xl font-bold text-slate-950 dark:text-white">
-            {lang === 'hi' ? 'संस्थापक (The Founder)' : 'The Founder'}
+            What We Offer
           </h2>
-          <p>
-            {lang === 'hi'
-              ? 'Janz Education की स्थापना और संचालन Mohammad Ayub Janz द्वारा स्वतंत्र रूप से किया जाता है। Vadun Nadi Bhata (बालोतरा), राजस्थान से एक छात्र व वेब डेवलपर होने के नाते वे प्रतियोगी छात्रों की वास्तविक चुनौतियों को समझते हैं और भरोसेमंद निशुल्क संसाधन उपलब्ध कराने हेतु यह मंच तैयार किया है।'
-              : 'Janz Education is independently founded and operated by Mohammad Ayub Janz from Vadun Nadi Bhata (Balotra), Rajasthan. As a student and web developer, he built this portal to bridge the gap between aspirants and reliable, free educational resources.'}
-          </p>
+          <ul className="list-disc pl-5 space-y-2">
+            <li>
+              <strong>Category-Wise Mock Tests:</strong> Practice tests organized systematically by
+              exam and subject, with an instant free preview test available in every category before
+              signing in.
+            </li>
+            <li>
+              <strong>CBT Exam Interface:</strong> Timed computer-based test simulation featuring
+              a clickable Question Palette, Mark for Review, and optional negative marking (-0.25
+              and -1/3).
+            </li>
+            <li>
+              <strong>Instant Scorecards &amp; Analysis:</strong> Immediate accuracy metrics,
+              question-by-question answer review, explanations, and saved attempt history for
+              registered students.
+            </li>
+            <li>
+              <strong>Verified Exam Guides:</strong> Syllabus breakdowns, pattern changes, and
+              preparation articles tailored to the latest examination structure.
+            </li>
+          </ul>
         </section>
 
         <section className="space-y-2">
           <h2 className="font-display text-xl font-bold text-slate-950 dark:text-white">
-            {lang === 'hi' ? 'हमारा सहयोगी मंच: Janz Tales' : 'Our Sister Platform: Janz Tales'}
+            Editorial Independence
           </h2>
           <p>
-            {lang === 'hi'
-              ? 'नवीनतम शैक्षणिक समाचार, बोर्ड रिज़ल्ट, एडमिट कार्ड और विस्तृत ब्लॉग के लिए हमारे आधिकारिक न्यूज़ पोर्टल पर जाएँ:'
-              : 'For the latest educational news, board results, admit cards, and articles, visit our official news portal:'}{' '}
-            <a
-              href="https://janztales.online"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-semibold text-blue-900 dark:text-blue-400 hover:underline"
-            >
-              <span>janztales.online</span>
-              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-            </a>
+            Janz Education operates as an independent educational portal and is not affiliated with
+            any government examination board or university. Students are always encouraged to verify
+            official schedules, admit cards, and final notifications directly on the respective
+            official board websites.
           </p>
         </section>
 
         <section className="pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
-          <a
-            href="mailto:janztales@gmail.com"
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 px-4 py-2.5 text-sm font-semibold text-blue-900 dark:text-blue-400 hover:bg-slate-50 dark:hover:bg-slate-800"
-          >
-            <Mail className="w-4 h-4" aria-hidden="true" />
-            <span>janztales@gmail.com</span>
-          </a>
+          <div className="flex items-center gap-4 text-xs font-semibold text-blue-900 dark:text-blue-400">
+            <button
+              type="button"
+              onClick={() => onNavigate('/privacy.html')}
+              className="hover:underline"
+            >
+              Privacy Policy
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('/terms.html')}
+              className="hover:underline"
+            >
+              Terms of Service
+            </button>
+          </div>
           <button
             type="button"
             onClick={() => onNavigate('/dashboard.html')}
             className="rounded-lg bg-blue-900 dark:bg-blue-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-blue-800"
           >
-            {lang === 'hi' ? 'मॉक टेस्ट शुरू करें' : 'Explore Mock Tests'}
+            Explore Mock Tests
           </button>
         </section>
       </div>
@@ -118,11 +127,11 @@ export const AboutPage: React.FC<StaticPageProps> = ({ lang, onNavigate }) => {
   );
 };
 
-export const PrivacyPage: React.FC<StaticPageProps> = ({ lang }) => {
+export const PrivacyPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
   useSEO({
     title: 'Privacy Policy | Janz Education',
     description:
-      'Privacy Policy of Janz Education (janzeducation.online). Learn how we protect student account information and test data.',
+      'Privacy Policy for Janz Education explaining how student account information, mock test history, cookies, and Google AdSense data are handled.',
     path: '/privacy.html',
   });
 
@@ -130,17 +139,19 @@ export const PrivacyPage: React.FC<StaticPageProps> = ({ lang }) => {
     <article className="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-8">
       <header className="pb-6 border-b border-slate-200 dark:border-slate-800 space-y-2">
         <p className="text-xs font-semibold text-blue-900 dark:text-blue-400">
-          janzeducation.online
+          Janz Education · Legal
         </p>
         <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-950 dark:text-white">
-          {lang === 'hi' ? 'गोपनीयता नीति (Privacy Policy)' : 'Privacy Policy'}
+          Privacy Policy
         </h1>
+        <p className="text-xs text-slate-500 dark:text-slate-400">Last updated: January 2026</p>
       </header>
 
       <div className="space-y-6 text-base text-slate-700 dark:text-slate-300 leading-relaxed">
         <p>
-          Welcome to <strong>Janz Education</strong>. We respect your privacy and are committed to
-          protecting your personal data when you use <strong>janzeducation.online</strong>.
+          At <strong>Janz Education</strong>, we value your privacy and are committed to
+          safeguarding your personal information. This Privacy Policy outlines what data we collect,
+          how it is used, and the choices available to you when using our educational platform.
         </p>
 
         <section className="space-y-2">
@@ -149,51 +160,57 @@ export const PrivacyPage: React.FC<StaticPageProps> = ({ lang }) => {
           </h2>
           <ul className="list-disc pl-5 space-y-1.5">
             <li>
-              <strong>Profile Data:</strong> Your name and email address when you sign in to save
-              mock test history and participate in leaderboards.
+              <strong>Account Information:</strong> When you voluntarily register or sign in, we
+              store your display name, email address, and profile identifier through Firebase
+              Authentication to unlock full mock tests and synchronize your progress.
             </li>
             <li>
-              <strong>Test Progress Data:</strong> Your mock test scores, accuracy, and selected
-              answers so you can review detailed analysis later.
+              <strong>Mock Test Activity:</strong> Your submitted test scores, accuracy percentages,
+              and selected responses are stored so you can review past performance and participate
+              in student rankings.
+            </li>
+            <li>
+              <strong>Device Preferences:</strong> Non-personal settings such as language preference
+              and light or dark theme selection are stored locally in your browser.
             </li>
           </ul>
         </section>
 
         <section className="space-y-2">
           <h2 className="font-display text-xl font-bold text-slate-950 dark:text-white">
-            2. How We Use Your Information
+            2. How We Use Information
           </h2>
           <ul className="list-disc pl-5 space-y-1.5">
-            <li>To manage your student account and secure login via Firebase Authentication.</li>
-            <li>To store and display your personal test series results and analysis.</li>
-            <li>To improve educational content and maintain platform security.</li>
+            <li>To authenticate registered students and protect account access.</li>
+            <li>To record mock test results and display question-by-question analysis.</li>
+            <li>To maintain platform reliability, prevent abuse, and improve study materials.</li>
           </ul>
         </section>
 
         <section className="space-y-2">
           <h2 className="font-display text-xl font-bold text-slate-950 dark:text-white">
-            3. Data Security &amp; Zero Third-Party Sharing
+            3. Data Protection &amp; Confidentiality
           </h2>
           <p>
-            We never ask for sensitive financial information and we{' '}
-            <strong>do not sell, trade, or rent</strong> your personal information to third-party
-            advertisers or marketing agencies.
+            Janz Education does <strong>not sell, rent, or trade</strong> student personal
+            information to third parties. Access to private user records and administrative tools is
+            strictly restricted through server-side authentication and database security rules.
           </p>
         </section>
 
         <section className="space-y-2">
           <h2 className="font-display text-xl font-bold text-slate-950 dark:text-white">
-            4. Cookies, Google AdSense &amp; Offline Storage
+            4. Cookies, Local Storage &amp; Google AdSense
           </h2>
           <p>
-            We use essential browser storage (localStorage and Service Worker caches) to preserve
-            guest mock test history, dark/light theme preference, and fast offline loading.
+            We use browser local storage and service worker caching to deliver fast page loads and
+            preserve your display preferences.
           </p>
           <p>
-            We also use <strong>Google AdSense</strong> to display advertisements and keep all mock
-            tests free for students. Google and its partners use advertising cookies to serve ads
-            based on a user&apos;s prior visits to this website or other websites. Users may opt out
-            of personalized advertising by visiting{' '}
+            To keep our mock tests free for students, Janz Education displays advertisements served
+            by <strong>Google AdSense</strong>. Google and third-party vendors may use cookies to
+            serve ads based on a user&apos;s prior visits to this site or other websites across the
+            internet. You may opt out of personalized advertising at any time through{' '}
             <a
               href="https://adssettings.google.com"
               target="_blank"
@@ -206,20 +223,147 @@ export const PrivacyPage: React.FC<StaticPageProps> = ({ lang }) => {
           </p>
         </section>
 
-        <section className="space-y-2 pt-4 border-t border-slate-200 dark:border-slate-800">
+        <section className="space-y-2">
           <h2 className="font-display text-xl font-bold text-slate-950 dark:text-white">
-            5. Contact Us
+            5. Your Rights &amp; Account Control
           </h2>
           <p>
-            For any privacy questions or data deletion requests, email us at{' '}
-            <a
-              href="mailto:janztales@gmail.com"
-              className="font-semibold text-blue-900 dark:text-blue-400 hover:underline"
-            >
-              janztales@gmail.com
-            </a>
-            .
+            You may sign out at any time, clear local browser storage from your browser settings, or
+            manage your student profile directly inside your account page. We may update this
+            Privacy Policy periodically, and any changes will be posted on this page with an updated
+            revision date.
           </p>
+        </section>
+
+        <section className="pt-6 border-t border-slate-200 dark:border-slate-800 flex items-center gap-4 text-xs font-semibold text-blue-900 dark:text-blue-400">
+          <button type="button" onClick={() => onNavigate('/terms.html')} className="hover:underline">
+            Terms of Service
+          </button>
+          <button type="button" onClick={() => onNavigate('/about.html')} className="hover:underline">
+            About Janz Education
+          </button>
+        </section>
+      </div>
+    </article>
+  );
+};
+
+export const TermsPage: React.FC<StaticPageProps> = ({ onNavigate }) => {
+  useSEO({
+    title: 'Terms of Service | Janz Education',
+    description:
+      'Terms of Service governing access to Janz Education online mock tests, student accounts, and educational content.',
+    path: '/terms.html',
+  });
+
+  return (
+    <article className="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-8">
+      <header className="pb-6 border-b border-slate-200 dark:border-slate-800 space-y-2">
+        <p className="text-xs font-semibold text-blue-900 dark:text-blue-400">
+          Janz Education · Legal
+        </p>
+        <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-slate-950 dark:text-white">
+          Terms of Service
+        </h1>
+        <p className="text-xs text-slate-500 dark:text-slate-400">Last updated: January 2026</p>
+      </header>
+
+      <div className="space-y-6 text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+        <p>
+          By accessing or using <strong>Janz Education</strong>, you agree to be bound by these
+          Terms of Service. If you do not agree with any part of these terms, please discontinue use
+          of the platform.
+        </p>
+
+        <section className="space-y-2">
+          <h2 className="font-display text-xl font-bold text-slate-950 dark:text-white">
+            1. Educational Purpose &amp; Content Accuracy
+          </h2>
+          <p>
+            All mock tests, question banks, syllabus summaries, and study articles published on Janz
+            Education are intended solely for educational practice and self-assessment. While we
+            strive to keep every question and update accurate, Janz Education is an independent
+            study platform and does not represent any official examination authority.
+          </p>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="font-display text-xl font-bold text-slate-950 dark:text-white">
+            2. Free Access &amp; Student Accounts
+          </h2>
+          <p>
+            Guest visitors may attempt one designated free preview mock test inside each exam and
+            subject category without creating an account. Access to all additional mock tests,
+            cloud-saved scorecards, and leaderboard rankings requires signing in with a free student
+            account. You are responsible for maintaining the confidentiality of your login
+            credentials.
+          </p>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="font-display text-xl font-bold text-slate-950 dark:text-white">
+            3. Acceptable Use
+          </h2>
+          <ul className="list-disc pl-5 space-y-1.5">
+            <li>
+              You agree not to attempt unauthorized access to administrative systems, private user
+              records, or underlying databases.
+            </li>
+            <li>
+              Automated scraping, bulk copying, or commercial redistribution of mock test questions
+              and explanations without prior permission is prohibited.
+            </li>
+            <li>
+              Any attempt to manipulate scores, disrupt platform availability, or misuse student
+              accounts may result in account suspension.
+            </li>
+          </ul>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="font-display text-xl font-bold text-slate-950 dark:text-white">
+            4. Intellectual Property
+          </h2>
+          <p>
+            The platform design, curated practice sets, explanations, and original articles belong
+            to Janz Education. You may use them strictly for personal, non-commercial study.
+          </p>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="font-display text-xl font-bold text-slate-950 dark:text-white">
+            5. Advertisements &amp; Third-Party Links
+          </h2>
+          <p>
+            Janz Education displays third-party advertisements (such as Google AdSense) to support
+            free educational access and may link to official government or university websites for
+            student convenience. We are not responsible for the content or practices of external
+            websites.
+          </p>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="font-display text-xl font-bold text-slate-950 dark:text-white">
+            6. Limitation of Liability &amp; Modifications
+          </h2>
+          <p>
+            Janz Education is provided on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo;
+            basis without warranties of any kind. We reserve the right to update, modify, or remove
+            mock tests, features, or these Terms of Service at any time without prior notice.
+          </p>
+        </section>
+
+        <section className="pt-6 border-t border-slate-200 dark:border-slate-800 flex items-center gap-4 text-xs font-semibold text-blue-900 dark:text-blue-400">
+          <button
+            type="button"
+            onClick={() => onNavigate('/privacy.html')}
+            className="hover:underline"
+          >
+            Privacy Policy
+          </button>
+          <button type="button" onClick={() => onNavigate('/about.html')} className="hover:underline">
+            About Janz Education
+          </button>
         </section>
       </div>
     </article>

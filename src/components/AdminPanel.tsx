@@ -20,7 +20,7 @@ import {
   Trash2,
   Upload,
 } from 'lucide-react';
-import { ADMIN_EMAIL, db } from '../lib/firebase';
+import { db } from '../lib/firebase';
 import { useSEO } from '../hooks/useSEO';
 import { Language, MockTest, Question, TestResult, UserProfile } from '../types';
 
@@ -49,10 +49,10 @@ const SAMPLE_JSON = JSON.stringify(
     negativeMarking: 0.33,
     questions: [
       {
-        question: 'बालोतरा जिला किस नदी के किनारे स्थित है?',
-        options: ['लूनी नदी', 'चंबल नदी', 'बनास नदी', 'माही नदी'],
+        question: 'राजस्थान का प्रसिद्ध हवा महल किस शहर में स्थित है?',
+        options: ['जयपुर', 'उदयपुर', 'जोधपुर', 'बीकानेर'],
         answer: 0,
-        explanation: 'बालोतरा जिला लूनी नदी के किनारे स्थित है।',
+        explanation: 'हवा महल जयपुर में स्थित है, जिसका निर्माण 1799 में महाराजा सवाई प्रताप सिंह ने करवाया था।',
       },
     ],
   },
@@ -101,11 +101,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   const [loadingResults, setLoadingResults] = useState(false);
   const [resultSearch, setResultSearch] = useState('');
 
-  const isAdmin = user?.email === ADMIN_EMAIL;
+  const isAdmin = user?.role === 'admin';
 
   useSEO({
-    title: 'Admin Control | Janz Education',
-    description: 'Janz Education administrative test builder and student results manager.',
+    title: isAdmin ? 'Control Panel | Janz Education' : 'Page Not Found | Janz Education',
+    description: isAdmin
+      ? 'Janz Education test builder and student results manager.'
+      : 'The requested page could not be found on Janz Education.',
     path: '/admin.html',
     robots: 'noindex, nofollow',
   });
@@ -179,31 +181,23 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
   if (!isAdmin) {
     return (
-      <div className="max-w-lg mx-auto px-4 py-20 text-center space-y-4">
-        <h1 className="font-display text-2xl font-bold text-slate-950 dark:text-white">
-          {lang === 'hi' ? 'एडमिन अनुमति आवश्यक' : 'Admin Access Required'}
+      <div className="max-w-lg mx-auto px-4 py-24 text-center space-y-4">
+        <p className="font-mono-num text-sm font-bold text-blue-900 dark:text-blue-400">404</p>
+        <h1 className="font-display text-2xl font-extrabold text-slate-950 dark:text-white">
+          {lang === 'hi' ? 'यह पेज उपलब्ध नहीं है' : 'Page Not Found'}
         </h1>
         <p className="text-sm text-slate-600 dark:text-slate-400">
           {lang === 'hi'
-            ? 'यह पैनल केवल अधिकृत एडमिन अकाउंट (mdayubjanz@gmail.com) के लिए उपलब्ध है।'
-            : 'This control panel is restricted to the authorized administrator account.'}
+            ? 'आप होमपेज या मॉक टेस्ट डैशबोर्ड पर वापस जा सकते हैं।'
+            : 'Return to the homepage or mock test dashboard.'}
         </p>
-        <div className="flex justify-center gap-3 pt-2">
-          <button
-            type="button"
-            onClick={() => onNavigate('/login.html')}
-            className="rounded-lg bg-blue-900 text-white px-5 py-2.5 text-xs font-semibold"
-          >
-            {lang === 'hi' ? 'लॉगिन करें' : 'Sign In'}
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('/')}
-            className="rounded-lg border border-slate-200 dark:border-slate-700 px-5 py-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200"
-          >
-            {lang === 'hi' ? 'होम' : 'Home'}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => onNavigate('/dashboard.html')}
+          className="rounded-lg bg-blue-900 dark:bg-blue-600 text-white px-5 py-2.5 text-xs font-semibold"
+        >
+          {lang === 'hi' ? 'डैशबोर्ड पर जाएँ' : 'Back to Dashboard'}
+        </button>
       </div>
     );
   }
@@ -387,7 +381,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800">
         <div>
           <p className="text-xs font-semibold text-blue-900 dark:text-blue-400">
-            {user?.email}
+            Janz Education · Administrator
           </p>
           <h1 className="font-display text-3xl font-extrabold text-slate-950 dark:text-white mt-1">
             {lang === 'hi' ? 'एडमिन कंट्रोल पैनल' : 'Admin Control Panel'}

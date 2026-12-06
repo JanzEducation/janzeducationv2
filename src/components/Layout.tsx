@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Menu, Moon, Sun, WifiOff, X, Languages } from 'lucide-react';
-import { ADMIN_EMAIL } from '../lib/firebase';
 import { Language, UserProfile } from '../types';
 import { useOnlineStatus } from '../hooks/usePWAInstall';
 import { PWAInstallButton } from './PWAInstallButton';
@@ -30,7 +29,7 @@ export const Layout: React.FC<LayoutProps> = ({
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const isOnline = useOnlineStatus();
-  const isAdmin = user?.email === ADMIN_EMAIL;
+  const isAdmin = user?.role === 'admin';
 
   const navItems = [
     { path: '/dashboard.html', label: lang === 'hi' ? 'मॉक टेस्ट' : 'Mock Tests' },
@@ -72,7 +71,6 @@ export const Layout: React.FC<LayoutProps> = ({
       {/* Strict 3-Zone Top Bar Contract */}
       <header className="sticky top-0 z-40 bg-white/95 dark:bg-slate-950/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
-          {/* Zone 1: Brand wordmark only */}
           <a
             href="/"
             onClick={(e) => handleLinkClick(e, '/')}
@@ -81,7 +79,6 @@ export const Layout: React.FC<LayoutProps> = ({
             Janz Education
           </a>
 
-          {/* Zone 2: 4-5 single-line text nav links */}
           <nav
             aria-label="Primary Navigation"
             className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300"
@@ -107,7 +104,6 @@ export const Layout: React.FC<LayoutProps> = ({
             })}
           </nav>
 
-          {/* Zone 3: Single Primary Action (+ mobile menu trigger on small screens) */}
           <div className="flex items-center gap-3 shrink-0">
             <a
               href={user ? '/profile.html' : '/login.html'}
@@ -189,10 +185,9 @@ export const Layout: React.FC<LayoutProps> = ({
         )}
       </header>
 
-      {/* Main Content */}
       <main className="flex-1">{children}</main>
 
-      {/* Quiet Editorial Footer with Preferences & PWA Install */}
+      {/* Clean Institutional Footer (No personal emails, cities, extra brands, or sitemap/robots clutter) */}
       <footer className="mt-20 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-slate-200 dark:border-slate-800">
@@ -206,8 +201,8 @@ export const Layout: React.FC<LayoutProps> = ({
               </a>
               <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-md">
                 {lang === 'hi'
-                  ? 'राजस्थान के छात्रों के लिए Lab Assistant, RBSE, REET, BSTC, RUHS और MMU नर्सिंग की निशुल्क मॉक टेस्ट सीरीज़ व सत्यापित परीक्षा अपडेट्स।'
-                  : 'Free syllabus-aligned mock test series and verified exam updates for Rajasthan Lab Assistant, RBSE, REET, BSTC, RUHS, and MMU Nursing aspirants.'}
+                  ? 'राजस्थान प्रतियोगी और बोर्ड परीक्षाओं के लिए ऑनलाइन मॉक टेस्ट सीरीज़, प्रैक्टिस पेपर और प्रमाणित परीक्षा अपडेट्स।'
+                  : 'Online mock test series, structured practice sets, and verified exam updates for Rajasthan competitive and board examinations.'}
               </p>
               <div className="pt-2 flex flex-wrap items-center gap-2.5">
                 <button
@@ -237,7 +232,7 @@ export const Layout: React.FC<LayoutProps> = ({
 
             <div className="md:col-span-3 space-y-3">
               <h2 className="text-xs font-semibold text-slate-900 dark:text-slate-100 tracking-wide">
-                {lang === 'hi' ? 'परीक्षा पोर्टल' : 'Study Portal'}
+                {lang === 'hi' ? 'अध्ययन पोर्टल' : 'Study Portal'}
               </h2>
               <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
                 <li>
@@ -246,7 +241,7 @@ export const Layout: React.FC<LayoutProps> = ({
                     onClick={(e) => handleLinkClick(e, '/dashboard.html')}
                     className="hover:text-blue-900 dark:hover:text-blue-400 transition-colors"
                   >
-                    {lang === 'hi' ? 'सभी फ्री मॉक टेस्ट' : 'All Free Mock Tests'}
+                    {lang === 'hi' ? 'सभी मॉक टेस्ट' : 'Mock Tests'}
                   </a>
                 </li>
                 <li>
@@ -255,7 +250,7 @@ export const Layout: React.FC<LayoutProps> = ({
                     onClick={(e) => handleLinkClick(e, '/blog.html')}
                     className="hover:text-blue-900 dark:hover:text-blue-400 transition-colors"
                   >
-                    {lang === 'hi' ? 'परीक्षा अपडेट्स व सिलेबस' : 'Exam Updates & Syllabus'}
+                    {lang === 'hi' ? 'परीक्षा अपडेट्स' : 'Exam Updates'}
                   </a>
                 </li>
                 <li>
@@ -264,7 +259,7 @@ export const Layout: React.FC<LayoutProps> = ({
                     onClick={(e) => handleLinkClick(e, '/leaderboard.html')}
                     className="hover:text-blue-900 dark:hover:text-blue-400 transition-colors"
                   >
-                    {lang === 'hi' ? 'छात्र लीडरबोर्ड' : 'Student Leaderboard'}
+                    {lang === 'hi' ? 'लीडरबोर्ड' : 'Leaderboard'}
                   </a>
                 </li>
                 <li>
@@ -273,7 +268,7 @@ export const Layout: React.FC<LayoutProps> = ({
                     onClick={(e) => handleLinkClick(e, '/profile.html')}
                     className="hover:text-blue-900 dark:hover:text-blue-400 transition-colors"
                   >
-                    {lang === 'hi' ? 'टेस्ट हिस्ट्री व प्रोफाइल' : 'Test History & Profile'}
+                    {lang === 'hi' ? 'मेरी प्रोफाइल' : 'My Profile'}
                   </a>
                 </li>
               </ul>
@@ -281,7 +276,7 @@ export const Layout: React.FC<LayoutProps> = ({
 
             <div className="md:col-span-4 space-y-3">
               <h2 className="text-xs font-semibold text-slate-900 dark:text-slate-100 tracking-wide">
-                {lang === 'hi' ? 'संस्थान व संपर्क' : 'Organization & Contact'}
+                {lang === 'hi' ? 'जानकारी व नियम' : 'Information & Policies'}
               </h2>
               <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-400">
                 <li>
@@ -290,7 +285,7 @@ export const Layout: React.FC<LayoutProps> = ({
                     onClick={(e) => handleLinkClick(e, '/about.html')}
                     className="hover:text-blue-900 dark:hover:text-blue-400 transition-colors"
                   >
-                    {lang === 'hi' ? 'हमारे बारे में (About)' : 'About Janz Education'}
+                    About Us
                   </a>
                 </li>
                 <li>
@@ -299,43 +294,24 @@ export const Layout: React.FC<LayoutProps> = ({
                     onClick={(e) => handleLinkClick(e, '/privacy.html')}
                     className="hover:text-blue-900 dark:hover:text-blue-400 transition-colors"
                   >
-                    {lang === 'hi' ? 'गोपनीयता नीति (Privacy Policy)' : 'Privacy Policy'}
+                    Privacy Policy
                   </a>
                 </li>
                 <li>
                   <a
-                    href="https://janztales.online"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="/terms.html"
+                    onClick={(e) => handleLinkClick(e, '/terms.html')}
                     className="hover:text-blue-900 dark:hover:text-blue-400 transition-colors"
                   >
-                    Janz Tales (Official News Portal)
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="mailto:janztales@gmail.com"
-                    className="hover:text-blue-900 dark:hover:text-blue-400 transition-colors"
-                  >
-                    janztales@gmail.com
+                    Terms of Service
                   </a>
                 </li>
               </ul>
             </div>
           </div>
 
-          <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
-            <p>
-              © {new Date().getFullYear()} Janz Education (janzeducation.online). Founded by Mohammad Ayub Janz, Balotra, Rajasthan.
-            </p>
-            <div className="flex items-center gap-4">
-              <a href="/sitemap.xml" className="hover:text-slate-900 dark:hover:text-slate-200">
-                Sitemap
-              </a>
-              <a href="/robots.txt" className="hover:text-slate-900 dark:hover:text-slate-200">
-                Robots
-              </a>
-            </div>
+          <div className="pt-6 text-xs text-slate-500 dark:text-slate-400">
+            <p>© {new Date().getFullYear()} Janz Education. All rights reserved.</p>
           </div>
         </div>
       </footer>

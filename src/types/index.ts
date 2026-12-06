@@ -49,6 +49,7 @@ export interface UserProfile {
   email: string;
   photo?: string | null;
   role?: 'student' | 'admin';
+  isAdmin?: boolean;
 }
 
 export interface BlogSection {

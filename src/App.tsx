@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
 import { collection, getDocs, query, where } from 'firebase/firestore';
 import { CheckCircle2, Info, XCircle } from 'lucide-react';
 import { auth, db } from './lib/firebase';
+import { getFreePreviewTestIds, verifyAdminAccess } from './lib/testAccess';
 import { BLOG_POSTS } from './data/posts';
 import { Language, LocalAttempt, MockTest, UserProfile } from './types';
 import { Layout } from './components/Layout';
@@ -12,7 +13,7 @@ import { BlogUpdates } from './components/BlogUpdates';
 import { AdminPanel } from './components/AdminPanel';
 import { LeaderboardPage, ProfilePage } from './components/LeaderboardAndProfile';
 import { AuthPage } from './components/AuthPage';
-import { AboutPage, PrivacyPage } from './components/StaticPages';
+import { AboutPage, PrivacyPage, TermsPage } from './components/StaticPages';
 
 interface ToastState {
   id: number;
@@ -156,11 +157,13 @@ export default function App() {
       }
 
       if (fbUser) {
+        const isAdmin = await verifyAdminAccess(fbUser.uid, fbUser.email);
         setUser({
           uid: fbUser.uid,
           name: fbUser.displayName || fbUser.email?.split('@')[0] || 'Student',
           email: fbUser.email || '',
           photo: fbUser.photoURL,
+          role: isAdmin ? 'admin' : 'student',
         });
         try {
           const resSnap = await getDocs(
@@ -180,6 +183,8 @@ export default function App() {
     });
     return () => unsub();
   }, []);
+
+  const freeTestIds = useMemo(() => getFreePreviewTestIds(tests), [tests]);
 
   const handleTestCompleted = useCallback((tid: string) => {
     setAttemptedIds((prev) => new Set(prev).add(tid));
@@ -207,6 +212,8 @@ export default function App() {
         <TestPlayer
           testId={activeTestId}
           initialHistoryMode={searchParams.get('view') === 'history'}
+          isFreePreview={freeTestIds.has(activeTestId)}
+          testsLoaded={!loadingTests}
           user={user}
           lang={lang}
           onNavigate={navigate}
@@ -224,6 +231,8 @@ export default function App() {
           loadingTests={loadingTests}
           testsError={testsError}
           attemptedIds={attemptedIds}
+          user={user}
+          freeTestIds={freeTestIds}
           onRetryLoad={loadTests}
           onNavigate={navigate}
           lang={lang}
@@ -240,6 +249,8 @@ export default function App() {
           loadingTests={loadingTests}
           testsError={testsError}
           attemptedIds={attemptedIds}
+          user={user}
+          freeTestIds={freeTestIds}
           onRetryLoad={loadTests}
           onNavigate={navigate}
           lang={lang}
@@ -289,7 +300,14 @@ export default function App() {
     }
 
     if (cleanPath === '/login.html' || cleanPath === '/login') {
-      return <AuthPage lang={lang} onNavigate={navigate} onNotify={notify} />;
+      return (
+        <AuthPage
+          lang={lang}
+          redirectTo={searchParams.get('next') || undefined}
+          onNavigate={navigate}
+          onNotify={notify}
+        />
+      );
     }
 
     if (cleanPath === '/about.html' || cleanPath === '/about') {
@@ -298,6 +316,10 @@ export default function App() {
 
     if (cleanPath === '/privacy.html' || cleanPath === '/privacy') {
       return <PrivacyPage lang={lang} onNavigate={navigate} />;
+    }
+
+    if (cleanPath === '/terms.html' || cleanPath === '/terms') {
+      return <TermsPage lang={lang} onNavigate={navigate} />;
     }
 
     return (

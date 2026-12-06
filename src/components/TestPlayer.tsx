@@ -18,6 +18,7 @@ import {
   Clock,
   Eraser,
   Home,
+  Lock,
   RotateCcw,
   XCircle,
 } from 'lucide-react';
@@ -29,6 +30,8 @@ import { AdUnit } from './AdUnit';
 interface TestPlayerProps {
   testId: string;
   initialHistoryMode: boolean;
+  isFreePreview: boolean;
+  testsLoaded: boolean;
   user: UserProfile | null;
   lang: Language;
   onNavigate: (path: string) => void;
@@ -39,6 +42,8 @@ interface TestPlayerProps {
 export const TestPlayer: React.FC<TestPlayerProps> = ({
   testId,
   initialHistoryMode,
+  isFreePreview,
+  testsLoaded,
   user,
   lang,
   onNavigate,
@@ -318,9 +323,12 @@ export const TestPlayer: React.FC<TestPlayerProps> = ({
     lang,
   ]);
 
+  const isAccessLocked = !user && testsLoaded && !isFreePreview;
+  const isCheckingAccess = !user && !testsLoaded;
+
   // Countdown Timer
   useEffect(() => {
-    if (loading || phase !== 'playing' || !testData) return;
+    if (loading || isAccessLocked || isCheckingAccess || phase !== 'playing' || !testData) return;
     const id = window.setInterval(() => {
       setTimeLeft((prev) => {
         if (prev <= 1) {
@@ -332,11 +340,13 @@ export const TestPlayer: React.FC<TestPlayerProps> = ({
       });
     }, 1000);
     return () => window.clearInterval(id);
-  }, [loading, phase, testData, handleFinishTest]);
+  }, [loading, isAccessLocked, isCheckingAccess, phase, testData, handleFinishTest]);
 
   // Keyboard shortcuts during play (1-4 select option, Left/Right navigate)
   useEffect(() => {
-    if (phase !== 'playing' || !testData || showSubmitModal) return;
+    if (phase !== 'playing' || !testData || showSubmitModal || isAccessLocked || isCheckingAccess) {
+      return;
+    }
     const onKey = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       if (e.key === 'ArrowRight' && currentQ < testData.questions.length - 1) {
@@ -352,7 +362,7 @@ export const TestPlayer: React.FC<TestPlayerProps> = ({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [phase, testData, currentQ, showSubmitModal]);
+  }, [phase, testData, currentQ, showSubmitModal, isAccessLocked, isCheckingAccess]);
 
   const answeredCount = Object.keys(answers).length;
   const totalQ = testData?.questions.length || 0;
@@ -386,7 +396,7 @@ export const TestPlayer: React.FC<TestPlayerProps> = ({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  if (loading) {
+  if (loading || isCheckingAccess) {
     return (
       <div className="min-h-screen flex items-center justify-center p-6">
         <div className="text-center space-y-3">
@@ -414,6 +424,48 @@ export const TestPlayer: React.FC<TestPlayerProps> = ({
           <Home className="w-4 h-4" aria-hidden="true" />
           <span>{lang === 'hi' ? 'टेस्ट सूची पर लौटें' : 'Back to Mock Tests'}</span>
         </button>
+      </div>
+    );
+  }
+
+  if (isAccessLocked) {
+    const loginTarget = `/login.html?next=${encodeURIComponent(`/test-player.html?id=${testId}`)}`;
+    return (
+      <div className="min-h-screen flex items-center justify-center px-4 py-16">
+        <div className="w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-7 sm:p-8 text-center space-y-5">
+          <div className="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-400 flex items-center justify-center mx-auto">
+            <Lock className="w-6 h-6" aria-hidden="true" />
+          </div>
+          <div className="space-y-1.5">
+            <p className="text-xs font-semibold text-blue-900 dark:text-blue-400">
+              {testData.exam} · {testData.subject}
+            </p>
+            <h1 className="font-display text-xl font-extrabold text-slate-950 dark:text-white">
+              {testData.title}
+            </h1>
+          </div>
+          <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            {lang === 'hi'
+              ? 'हर विषय श्रेणी में केवल पहला मॉक टेस्ट बिना लॉगिन के उपलब्ध है। इस मॉक टेस्ट को अनलॉक करने और अपना स्कोर सेव करने के लिए फ्री लॉगिन करें।'
+              : 'Only the first mock test in each subject category is open without login. Sign in with a free student account to unlock this test and save your scorecard.'}
+          </p>
+          <div className="flex flex-col sm:flex-row gap-2.5 pt-2">
+            <button
+              type="button"
+              onClick={() => onNavigate(loginTarget)}
+              className="flex-1 rounded-lg bg-blue-900 dark:bg-blue-600 px-5 py-3 text-xs font-semibold text-white hover:bg-blue-800 dark:hover:bg-blue-500 transition-colors"
+            >
+              {lang === 'hi' ? 'फ्री लॉगिन करके टेस्ट खोलें' : 'Sign In Free to Unlock'}
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('/dashboard.html')}
+              className="rounded-lg border border-slate-200 dark:border-slate-700 px-4 py-3 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+            >
+              {lang === 'hi' ? 'कैटेगरी पर लौटें' : 'All Categories'}
+            </button>
+          </div>
+        </div>
       </div>
     );
   }

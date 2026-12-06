@@ -30,17 +30,24 @@ const INDEXED_HTML_ROUTES: StaticRouteMeta[] = [
   },
   {
     file: 'about.html',
-    title: 'About Us | Janz Education - Founded by Mohammad Ayub Janz',
+    title: 'About Us | Janz Education',
     description:
-      'Janz Education is an online learning portal in Rajasthan offering free mock tests and study materials. Founded by Mohammad Ayub Janz.',
+      'Learn about Janz Education, an online mock test and exam preparation platform for Rajasthan competitive and board exam students.',
     canonical: 'https://janzeducation.online/about.html',
   },
   {
     file: 'privacy.html',
     title: 'Privacy Policy | Janz Education',
     description:
-      'Privacy Policy of Janz Education (janzeducation.online). Learn how we protect student account information and test data.',
+      'Privacy Policy of Janz Education. Learn how we protect student account information and test data.',
     canonical: 'https://janzeducation.online/privacy.html',
+  },
+  {
+    file: 'terms.html',
+    title: 'Terms of Service | Janz Education',
+    description:
+      'Terms of Service governing access to mock tests, study materials, and student accounts on Janz Education.',
+    canonical: 'https://janzeducation.online/terms.html',
   },
   {
     file: 'leaderboard.html',
