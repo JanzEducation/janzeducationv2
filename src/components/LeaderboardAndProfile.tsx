@@ -5,6 +5,7 @@ import { Award, History, LogOut, Trophy } from 'lucide-react';
 import { auth, db } from '../lib/firebase';
 import { useSEO } from '../hooks/useSEO';
 import { Language, LocalAttempt, MockTest, TestResult, UserProfile } from '../types';
+import { AdUnit } from './AdUnit';
 
 interface LeaderboardProps {
   tests: MockTest[];
@@ -191,6 +192,8 @@ export const LeaderboardPage: React.FC<LeaderboardProps> = ({
           </div>
         )}
       </div>
+
+      <AdUnit format="auto" />
     </div>
   );
 };

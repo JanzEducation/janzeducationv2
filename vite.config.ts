@@ -185,6 +185,7 @@ export default defineConfig(() => {
           'robots.txt',
           'sitemap.xml',
           'CNAME',
+          'ads.txt',
         ],
         manifest: {
           id: '/',

@@ -16,6 +16,7 @@ import { BLOG_POSTS } from '../data/posts';
 import { useSEO } from '../hooks/useSEO';
 import { Language, MockTest } from '../types';
 import { PWAInstallButton } from './PWAInstallButton';
+import { AdUnit } from './AdUnit';
 
 interface HomeAndTestsProps {
   mode: 'home' | 'tests';
@@ -530,6 +531,9 @@ export const HomeAndTests: React.FC<HomeAndTestsProps> = ({
         </div>
       </section>
 
+      {/* Responsive AdSense Banner below Mock Tests */}
+      <AdUnit format="auto" />
+
       {/* LATEST EXAM UPDATES PREVIEW (Home only) */}
       {mode === 'home' && (
         <section className="py-12 border-t border-slate-200 dark:border-slate-800">
@@ -589,6 +593,9 @@ export const HomeAndTests: React.FC<HomeAndTestsProps> = ({
           </div>
         </section>
       )}
+
+      {/* Responsive AdSense Banner above FAQ */}
+      {mode === 'home' && <AdUnit format="auto" />}
 
       {/* SEO FAQ ACCORDION SECTION (Home only) */}
       {mode === 'home' && (

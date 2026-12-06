@@ -183,11 +183,26 @@ export const PrivacyPage: React.FC<StaticPageProps> = ({ lang }) => {
 
         <section className="space-y-2">
           <h2 className="font-display text-xl font-bold text-slate-950 dark:text-white">
-            4. Cookies &amp; Offline Storage
+            4. Cookies, Google AdSense &amp; Offline Storage
           </h2>
           <p>
             We use essential browser storage (localStorage and Service Worker caches) to preserve
             guest mock test history, dark/light theme preference, and fast offline loading.
+          </p>
+          <p>
+            We also use <strong>Google AdSense</strong> to display advertisements and keep all mock
+            tests free for students. Google and its partners use advertising cookies to serve ads
+            based on a user&apos;s prior visits to this website or other websites. Users may opt out
+            of personalized advertising by visiting{' '}
+            <a
+              href="https://adssettings.google.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-blue-900 dark:text-blue-400 hover:underline"
+            >
+              Google Ads Settings
+            </a>
+            .
           </p>
         </section>
 
