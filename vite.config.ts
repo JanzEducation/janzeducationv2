@@ -236,11 +236,11 @@ function escapeHtmlAttr(val: string): string {
   return val.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-function buildStaticRootMarkup(meta: StaticRouteMeta): string {
+function buildStaticNoscriptMarkup(meta: StaticRouteMeta): string {
   const heading = escapeHtmlAttr(meta.h1 || meta.title);
   const desc = escapeHtmlAttr(meta.description);
-  return `<div id="root">
-      <main style="max-width:960px;margin:0 auto;padding:32px 16px;font-family:system-ui,sans-serif">
+  return `<noscript>
+      <main>
         <h1>${heading}</h1>
         <p>${desc}</p>
         <nav aria-label="Janz Education Navigation">
@@ -257,7 +257,7 @@ function buildStaticRootMarkup(meta: StaticRouteMeta): string {
           </ul>
         </nav>
       </main>
-    </div>`;
+    </noscript>`;
 }
 
 function customizeHtmlForRoute(baseHtml: string, meta: StaticRouteMeta): string {
@@ -294,7 +294,7 @@ function customizeHtmlForRoute(baseHtml: string, meta: StaticRouteMeta): string 
       /<meta\s+name="twitter:description"[\s\S]*?\/>/,
       `<meta name="twitter:description" content="${safeDesc}" />`
     )
-    .replace(/<div id="root">[\s\S]*?<\/div>/, buildStaticRootMarkup(meta));
+    .replace(/<noscript>[\s\S]*?<\/noscript>/, buildStaticNoscriptMarkup(meta));
 
   if (meta.keywords) {
     out = out.replace(
