@@ -3,6 +3,7 @@ import { Menu, Moon, Sun, WifiOff, X, Languages } from 'lucide-react';
 import { Language, UserProfile } from '../types';
 import { useOnlineStatus } from '../hooks/usePWAInstall';
 import { PWAInstallButton } from './PWAInstallButton';
+import { JanzLogo } from './BrandAndExamLogos';
 
 interface LayoutProps {
   currentPath: string;
@@ -74,9 +75,10 @@ export const Layout: React.FC<LayoutProps> = ({
           <a
             href="/"
             onClick={(e) => handleLinkClick(e, '/')}
-            className="font-display text-lg font-extrabold tracking-tight text-blue-950 dark:text-white whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2.5 font-display text-lg font-extrabold tracking-tight text-blue-950 dark:text-white whitespace-nowrap shrink-0"
           >
-            Janz Education
+            <JanzLogo size="sm" />
+            <span>Janz Education</span>
           </a>
 
           <nav
@@ -195,9 +197,10 @@ export const Layout: React.FC<LayoutProps> = ({
               <a
                 href="/"
                 onClick={(e) => handleLinkClick(e, '/')}
-                className="font-display text-lg font-extrabold text-blue-950 dark:text-white inline-block"
+                className="inline-flex items-center gap-2.5 font-display text-lg font-extrabold text-blue-950 dark:text-white"
               >
-                Janz Education
+                <JanzLogo size="sm" />
+                <span>Janz Education</span>
               </a>
               <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-md">
                 {lang === 'hi'

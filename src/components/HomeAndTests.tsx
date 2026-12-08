@@ -9,7 +9,6 @@ import {
   Clock,
   FolderOpen,
   History,
-  Layers,
   Lock,
   Play,
   RotateCcw,
@@ -20,6 +19,7 @@ import { BLOG_POSTS } from '../data/posts';
 import { useSEO } from '../hooks/useSEO';
 import { Language, MockTest, UserProfile } from '../types';
 import { PWAInstallButton } from './PWAInstallButton';
+import { ExamLogo, SubjectLogo } from './BrandAndExamLogos';
 
 interface HomeAndTestsProps {
   mode: 'home' | 'tests';
@@ -89,11 +89,11 @@ export const HomeAndTests: React.FC<HomeAndTestsProps> = ({
         : 'All Free Mock Tests – Lab Assistant, RBSE, REET, RUHS | Janz Education',
     description:
       mode === 'home'
-        ? 'Attempt free online mock tests, category-wise test series, and verified exam updates for Rajasthan Lab Assistant, RBSE, REET, BSTC, RUHS, and MMU Nursing.'
-        : 'Browse category-wise free online CBT mock tests by exam and subject. Instant results, question palette, negative marking, and detailed analysis.',
+        ? 'Attempt free online mock tests, topic-wise test series, and verified exam updates for RPSC 2nd Grade Teacher (Arts & SST), Lab Assistant, RBSE, REET, BSTC, RUHS, and MMU Nursing.'
+        : 'Browse category-wise and topic-wise free online CBT mock tests by exam and subject. Instant results, question palette, negative marking, and detailed analysis.',
     path: mode === 'home' ? '/' : '/dashboard.html',
     keywords:
-      'Janz Education, Rajasthan Lab Assistant Mock Test, RBSE Mock Test, REET Free Test Series, RUHS BSc Nursing Test, BSTC Practice Set',
+      'Janz Education, RPSC 2nd Grade Arts Mock Test, 2nd Grade SST MCQ, Rajasthan Lab Assistant Mock Test, RBSE Mock Test, REET Free Test Series, RUHS BSc Nursing Test, BSTC Practice Set',
   });
 
   // Group tests by Exam -> Subject for structured category browsing
@@ -176,7 +176,7 @@ export const HomeAndTests: React.FC<HomeAndTestsProps> = ({
       const subjectName = (t.subject || 'General').trim();
 
       if (q) {
-        const hay = `${t.title} ${examName} ${subjectName}`.toLowerCase();
+        const hay = `${t.title} ${t.topic || ''} ${examName} ${subjectName}`.toLowerCase();
         if (!hay.includes(q)) return false;
       } else {
         if (!selectedExam || !selectedSubject) return false;
@@ -232,8 +232,8 @@ export const HomeAndTests: React.FC<HomeAndTestsProps> = ({
                 </h1>
                 <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
                   {lang === 'hi'
-                    ? 'Lab Assistant, RBSE Board, REET, BSTC, RUHS और MMU B.Sc Nursing के लिए श्रेणी-वार (Category-wise) मॉक टेस्ट, लाइव टाइमर, नेगेटिव मार्किंग और तुरंत एनालिसिस।'
-                    : 'Practice category-wise mock tests for Lab Assistant, RBSE, REET, BSTC, RUHS, and MMU B.Sc Nursing with live timers, question palettes, and detailed explanations.'}
+                    ? 'RPSC 2nd Grade Teacher (Arts & SST), REET, Lab Assistant, RBSE Board, BSTC और RUHS-MMU B.Sc Nursing के लिए विषय-वार व टॉपिक-वार वेरिफाइड मॉक टेस्ट, लाइव टाइमर और तुरंत एनालिसिस।'
+                    : 'Practice subject-wise and topic-wise verified mock tests for RPSC 2nd Grade Teacher (Arts & SST), REET, Lab Assistant, RBSE, BSTC, and RUHS-MMU B.Sc Nursing.'}
                 </p>
               </div>
 
@@ -502,27 +502,25 @@ export const HomeAndTests: React.FC<HomeAndTestsProps> = ({
                   >
                     <div>
                       <div className="flex items-center justify-between gap-3">
-                        <span className="w-10 h-10 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-900 dark:text-blue-400 flex items-center justify-center shrink-0">
-                          <Layers className="w-5 h-5" aria-hidden="true" />
-                        </span>
-                        <span className="font-mono-num text-xs font-semibold text-slate-500 dark:text-slate-400">
+                        <ExamLogo examName={cat.exam} />
+                        <span className="font-mono-num text-xs font-semibold text-slate-500 dark:text-slate-400 text-right">
                           {cat.subjectCount} {lang === 'hi' ? 'विषय' : 'Subjects'} · {cat.testCount}{' '}
-                          {lang === 'hi' ? 'टेस्ट' : 'Tests'}
+                          {lang === 'hi' ? 'टॉपिक टेस्ट' : 'Topic Tests'}
                         </span>
                       </div>
 
-                      <h3 className="mt-4 font-display text-lg font-bold text-slate-950 dark:text-white group-hover:text-blue-900 dark:group-hover:text-blue-400 transition-colors">
+                      <h3 className="mt-4 font-display text-lg font-bold text-slate-950 dark:text-white group-hover:text-blue-900 dark:group-hover:text-blue-400 transition-colors leading-snug">
                         {cat.exam}
                       </h3>
 
                       <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                         {!user
                           ? lang === 'hi'
-                            ? `${cat.freeCount} फ्री टेस्ट बिना लॉगिन · सभी ${cat.testCount} टेस्ट के लिए लॉगिन करें`
+                            ? `${cat.freeCount} फ्री टेस्ट बिना लॉगिन · सभी ${cat.testCount} टॉपिक टेस्ट के लिए लॉगिन करें`
                             : `${cat.freeCount} free preview tests without login · Sign in for all ${cat.testCount}`
                           : lang === 'hi'
-                            ? `${cat.attemptedCount}/${cat.testCount} टेस्ट पूर्ण · सभी टेस्ट अनलॉक`
-                            : `${cat.attemptedCount}/${cat.testCount} completed · All tests unlocked`}
+                            ? `${cat.attemptedCount}/${cat.testCount} टेस्ट पूर्ण · सभी टॉपिक टेस्ट अनलॉक`
+                            : `${cat.attemptedCount}/${cat.testCount} completed · All topic tests unlocked`}
                       </p>
                     </div>
 
@@ -548,14 +546,18 @@ export const HomeAndTests: React.FC<HomeAndTestsProps> = ({
                   className="group text-left flex flex-col justify-between rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 hover:border-blue-600 dark:hover:border-blue-500 transition-colors"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-                      <span className="truncate">{activeExamObj.exam}</span>
-                      <span className="font-mono-num font-semibold shrink-0">
-                        {sub.testCount} {lang === 'hi' ? 'टेस्ट' : 'Tests'}
+                    <div className="flex items-center justify-between gap-3">
+                      <SubjectLogo subjectName={sub.subject} />
+                      <span className="font-mono-num text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0">
+                        {sub.testCount} {lang === 'hi' ? 'टॉपिक टेस्ट' : 'Topic Tests'}
                       </span>
                     </div>
 
-                    <h3 className="mt-3 font-display text-lg font-bold text-slate-950 dark:text-white group-hover:text-blue-900 dark:group-hover:text-blue-400 transition-colors">
+                    <p className="mt-3 text-xs text-slate-500 dark:text-slate-400 truncate">
+                      {activeExamObj.exam}
+                    </p>
+
+                    <h3 className="mt-1 font-display text-lg font-bold text-slate-950 dark:text-white group-hover:text-blue-900 dark:group-hover:text-blue-400 transition-colors leading-snug">
                       {sub.subject}
                     </h3>
 
@@ -563,10 +565,10 @@ export const HomeAndTests: React.FC<HomeAndTestsProps> = ({
                       {!user ? (
                         sub.testCount > 1 ? (
                           lang === 'hi'
-                            ? `1 टेस्ट बिना लॉगिन फ्री · ${sub.testCount - 1} टेस्ट लॉगिन के बाद`
+                            ? `1 टॉपिक टेस्ट बिना लॉगिन फ्री · ${sub.testCount - 1} टेस्ट लॉगिन के बाद`
                             : `1 free test without login · ${sub.testCount - 1} require login`
                         ) : lang === 'hi' ? (
-                          '1 टेस्ट बिना लॉगिन फ्री'
+                          '1 टॉपिक टेस्ट बिना लॉगिन फ्री'
                         ) : (
                           '1 free preview test without login'
                         )
@@ -671,6 +673,13 @@ export const HomeAndTests: React.FC<HomeAndTestsProps> = ({
                         <h3 className="mt-2.5 font-display text-base font-bold text-slate-950 dark:text-white leading-snug">
                           {test.title}
                         </h3>
+
+                        {test.topic && (
+                          <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-400">
+                            {test.topic}
+                            {test.level ? ` · ${test.level}` : ''}
+                          </p>
+                        )}
 
                         <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600 dark:text-slate-400 font-mono-num">
                           <span>

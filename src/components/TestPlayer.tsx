@@ -23,6 +23,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { db } from '../lib/firebase';
+import { CURATED_TESTS_BY_ID } from '../data/curatedTests';
 import { useSEO } from '../hooks/useSEO';
 import { Language, LocalAttempt, MockTest, TestResult, UserProfile } from '../types';
 
@@ -188,26 +189,29 @@ export const TestPlayer: React.FC<TestPlayerProps> = ({
     [user]
   );
 
-  // Load test from Firestore
+  // Load test from curated bank first, otherwise Firestore
   useEffect(() => {
     let active = true;
     async function fetchTest() {
       setLoading(true);
       setError(null);
       try {
-        const snap = await getDoc(doc(db, 'tests', testId));
-        if (!snap.exists()) {
-          if (active) {
-            setError(
-              lang === 'hi'
-                ? 'यह मॉक टेस्ट नहीं मिला या हटा दिया गया है।'
-                : 'This mock test could not be found.'
-            );
-            setLoading(false);
+        let data: MockTest | null = CURATED_TESTS_BY_ID.get(testId) || null;
+        if (!data) {
+          const snap = await getDoc(doc(db, 'tests', testId));
+          if (!snap.exists()) {
+            if (active) {
+              setError(
+                lang === 'hi'
+                  ? 'यह मॉक टेस्ट नहीं मिला या हटा दिया गया है।'
+                  : 'This mock test could not be found.'
+              );
+              setLoading(false);
+            }
+            return;
           }
-          return;
+          data = { id: snap.id, ...snap.data() } as MockTest;
         }
-        const data = { id: snap.id, ...snap.data() } as MockTest;
         if (!active) return;
         setTestData(data);
         const durSec = (data.duration || data.questions.length || 10) * 60;

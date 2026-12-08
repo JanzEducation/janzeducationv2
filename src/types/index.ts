@@ -9,6 +9,9 @@ export interface MockTest {
   id: string;
   exam: string;
   subject: string;
+  topic?: string;
+  level?: string;
+  source?: 'firestore' | 'curated';
   title: string;
   duration?: number;
   negativeMarking?: number;

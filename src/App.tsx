@@ -5,6 +5,7 @@ import { CheckCircle2, Info, XCircle } from 'lucide-react';
 import { auth, db } from './lib/firebase';
 import { getFreePreviewTestIds, verifyAdminAccess } from './lib/testAccess';
 import { BLOG_POSTS } from './data/posts';
+import { CURATED_TESTS } from './data/curatedTests';
 import { Language, LocalAttempt, MockTest, UserProfile } from './types';
 import { Layout } from './components/Layout';
 import { HomeAndTests } from './components/HomeAndTests';
@@ -117,7 +118,7 @@ export default function App() {
       snap.forEach((d) => {
         const data = d.data() as Omit<MockTest, 'id'>;
         if (Array.isArray(data.questions)) {
-          list.push({ id: d.id, ...data });
+          list.push({ id: d.id, source: 'firestore', ...data });
         }
       });
       list.sort((a, b) => {
@@ -129,15 +130,12 @@ export default function App() {
       });
       setTests(list);
     } catch {
-      setTestsError(
-        lang === 'hi'
-          ? 'डेटाबेस से मॉक टेस्ट लोड नहीं हो सके। कृपया इंटरनेट जाँचें।'
-          : 'Unable to load mock tests right now. Please check your connection.'
-      );
+      // Even if Firestore is temporarily unreachable, curated verified tests remain available
+      setTests([]);
     } finally {
       setLoadingTests(false);
     }
-  }, [lang]);
+  }, []);
 
   useEffect(() => {
     loadTests();
@@ -184,7 +182,19 @@ export default function App() {
     return () => unsub();
   }, []);
 
-  const freeTestIds = useMemo(() => getFreePreviewTestIds(tests), [tests]);
+  const allTests = useMemo(() => {
+    const seen = new Set<string>();
+    const merged: MockTest[] = [];
+    for (const t of [...tests, ...CURATED_TESTS]) {
+      if (!seen.has(t.id)) {
+        seen.add(t.id);
+        merged.push(t);
+      }
+    }
+    return merged;
+  }, [tests]);
+
+  const freeTestIds = useMemo(() => getFreePreviewTestIds(allTests), [allTests]);
 
   const handleTestCompleted = useCallback((tid: string) => {
     setAttemptedIds((prev) => new Set(prev).add(tid));
@@ -227,7 +237,7 @@ export default function App() {
       return (
         <HomeAndTests
           mode="home"
-          tests={tests}
+          tests={allTests}
           loadingTests={loadingTests}
           testsError={testsError}
           attemptedIds={attemptedIds}
@@ -245,7 +255,7 @@ export default function App() {
       return (
         <HomeAndTests
           mode="tests"
-          tests={tests}
+          tests={allTests}
           loadingTests={loadingTests}
           testsError={testsError}
           attemptedIds={attemptedIds}
@@ -271,14 +281,14 @@ export default function App() {
     }
 
     if (cleanPath === '/leaderboard.html' || cleanPath === '/leaderboard') {
-      return <LeaderboardPage tests={tests} lang={lang} onNavigate={navigate} />;
+      return <LeaderboardPage tests={allTests} lang={lang} onNavigate={navigate} />;
     }
 
     if (cleanPath === '/profile.html' || cleanPath === '/profile') {
       return (
         <ProfilePage
           user={user}
-          tests={tests}
+          tests={allTests}
           lang={lang}
           onNavigate={navigate}
           onNotify={notify}
