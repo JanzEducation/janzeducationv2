@@ -16,6 +16,7 @@ import {
   Unlock,
 } from 'lucide-react';
 import { BLOG_POSTS } from '../data/posts';
+import { EXAM_LANDING_BY_NAME, EXAM_LANDING_PAGES } from '../data/examLandingPages';
 import { useSEO } from '../hooks/useSEO';
 import { Language, MockTest, UserProfile } from '../types';
 import { PWAInstallButton } from './PWAInstallButton';
@@ -86,7 +87,7 @@ export const HomeAndTests: React.FC<HomeAndTestsProps> = ({
     title:
       mode === 'home'
         ? 'Janz Education – Free Rajasthan Mock Tests & Updates'
-        : 'All Free Mock Tests – Lab Assistant, RBSE, REET, RUHS | Janz Education',
+        : 'All Free Mock Tests – RPSC 2nd Grade, REET, Lab Assistant, BSTC, RUHS | Janz Education',
     description:
       mode === 'home'
         ? 'Attempt free online mock tests, topic-wise test series, and verified exam updates for RPSC 2nd Grade Teacher (Arts & SST), Lab Assistant, RBSE, REET, BSTC, RUHS, and MMU Nursing.'
@@ -94,6 +95,46 @@ export const HomeAndTests: React.FC<HomeAndTestsProps> = ({
     path: mode === 'home' ? '/' : '/dashboard.html',
     keywords:
       'Janz Education, RPSC 2nd Grade Arts Mock Test, 2nd Grade SST MCQ, Rajasthan Lab Assistant Mock Test, RBSE Mock Test, REET Free Test Series, RUHS BSc Nursing Test, BSTC Practice Set',
+    jsonLd:
+      mode === 'home'
+        ? [
+            {
+              '@context': 'https://schema.org',
+              '@type': 'ItemList',
+              name: 'Rajasthan Free Online Mock Test Categories',
+              itemListElement: EXAM_LANDING_PAGES.map((p, idx) => ({
+                '@type': 'ListItem',
+                position: idx + 1,
+                name: p.examName,
+                url: `https://janzeducation.online${p.slugPath}`,
+              })),
+            },
+            {
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: FAQS.map((f) => ({
+                '@type': 'Question',
+                name: f.qHi,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: f.aHi,
+                },
+              })),
+            },
+          ]
+        : {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://janzeducation.online/' },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: 'Mock Tests',
+                item: 'https://janzeducation.online/dashboard.html',
+              },
+            ],
+          },
   });
 
   // Group tests by Exam -> Subject for structured category browsing
@@ -490,49 +531,74 @@ export const HomeAndTests: React.FC<HomeAndTestsProps> = ({
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                {examCategories.map((cat) => (
-                  <button
-                    key={cat.exam}
-                    type="button"
-                    onClick={() => {
-                      setSelectedExam(cat.exam);
-                      setSelectedSubject(null);
-                    }}
-                    className="group text-left flex flex-col justify-between rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 hover:border-blue-600 dark:hover:border-blue-500 transition-colors"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-3">
-                        <ExamLogo examName={cat.exam} />
-                        <span className="font-mono-num text-xs font-semibold text-slate-500 dark:text-slate-400 text-right">
-                          {cat.subjectCount} {lang === 'hi' ? 'विषय' : 'Subjects'} · {cat.testCount}{' '}
-                          {lang === 'hi' ? 'टॉपिक टेस्ट' : 'Topic Tests'}
-                        </span>
+                {examCategories.map((cat) => {
+                  const dedicatedPage = EXAM_LANDING_BY_NAME.get(cat.exam.toLowerCase());
+                  const cardInner = (
+                    <>
+                      <div>
+                        <div className="flex items-center justify-between gap-3">
+                          <ExamLogo examName={cat.exam} />
+                          <span className="font-mono-num text-xs font-semibold text-slate-500 dark:text-slate-400 text-right">
+                            {cat.subjectCount} {lang === 'hi' ? 'विषय' : 'Subjects'} · {cat.testCount}{' '}
+                            {lang === 'hi' ? 'टॉपिक टेस्ट' : 'Topic Tests'}
+                          </span>
+                        </div>
+
+                        <h3 className="mt-4 font-display text-lg font-bold text-slate-950 dark:text-white group-hover:text-blue-900 dark:group-hover:text-blue-400 transition-colors leading-snug">
+                          {cat.exam}
+                        </h3>
+
+                        <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                          {!user
+                            ? lang === 'hi'
+                              ? `${cat.freeCount} फ्री टेस्ट बिना लॉगिन · सभी ${cat.testCount} टॉपिक टेस्ट के लिए लॉगिन करें`
+                              : `${cat.freeCount} free preview tests without login · Sign in for all ${cat.testCount}`
+                            : lang === 'hi'
+                              ? `${cat.attemptedCount}/${cat.testCount} टेस्ट पूर्ण · सभी टॉपिक टेस्ट अनलॉक`
+                              : `${cat.attemptedCount}/${cat.testCount} completed · All topic tests unlocked`}
+                        </p>
                       </div>
 
-                      <h3 className="mt-4 font-display text-lg font-bold text-slate-950 dark:text-white group-hover:text-blue-900 dark:group-hover:text-blue-400 transition-colors leading-snug">
-                        {cat.exam}
-                      </h3>
+                      <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-blue-900 dark:text-blue-400">
+                        <span>{lang === 'hi' ? 'विषय श्रेणियाँ खोलें' : 'Open Subjects'}</span>
+                        <ArrowRight
+                          className="w-4 h-4 group-hover:translate-x-0.5 transition-transform"
+                          aria-hidden="true"
+                        />
+                      </div>
+                    </>
+                  );
 
-                      <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                        {!user
-                          ? lang === 'hi'
-                            ? `${cat.freeCount} फ्री टेस्ट बिना लॉगिन · सभी ${cat.testCount} टॉपिक टेस्ट के लिए लॉगिन करें`
-                            : `${cat.freeCount} free preview tests without login · Sign in for all ${cat.testCount}`
-                          : lang === 'hi'
-                            ? `${cat.attemptedCount}/${cat.testCount} टेस्ट पूर्ण · सभी टॉपिक टेस्ट अनलॉक`
-                            : `${cat.attemptedCount}/${cat.testCount} completed · All topic tests unlocked`}
-                      </p>
-                    </div>
+                  if (dedicatedPage) {
+                    return (
+                      <a
+                        key={cat.exam}
+                        href={dedicatedPage.slugPath}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigate(dedicatedPage.slugPath);
+                        }}
+                        className="group text-left flex flex-col justify-between rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 hover:border-blue-600 dark:hover:border-blue-500 transition-colors"
+                      >
+                        {cardInner}
+                      </a>
+                    );
+                  }
 
-                    <div className="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-blue-900 dark:text-blue-400">
-                      <span>{lang === 'hi' ? 'विषय श्रेणियाँ खोलें' : 'Open Subjects'}</span>
-                      <ArrowRight
-                        className="w-4 h-4 group-hover:translate-x-0.5 transition-transform"
-                        aria-hidden="true"
-                      />
-                    </div>
-                  </button>
-                ))}
+                  return (
+                    <button
+                      key={cat.exam}
+                      type="button"
+                      onClick={() => {
+                        setSelectedExam(cat.exam);
+                        setSelectedSubject(null);
+                      }}
+                      className="group text-left flex flex-col justify-between rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 hover:border-blue-600 dark:hover:border-blue-500 transition-colors"
+                    >
+                      {cardInner}
+                    </button>
+                  );
+                })}
               </div>
             )
           ) : !isSearching && activeExamObj && !selectedSubject ? (
@@ -780,10 +846,14 @@ export const HomeAndTests: React.FC<HomeAndTestsProps> = ({
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {BLOG_POSTS.slice(0, 3).map((post) => (
-              <article
+              <a
                 key={post.slug}
-                onClick={() => onNavigate(post.urlPath)}
-                className="group cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden hover:border-blue-400 dark:hover:border-blue-600 transition-colors flex flex-col"
+                href={post.urlPath}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(post.urlPath);
+                }}
+                className="group rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden hover:border-blue-400 dark:hover:border-blue-600 transition-colors flex flex-col"
               >
                 <div className="aspect-[4/3] w-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
                   <img
@@ -809,7 +879,7 @@ export const HomeAndTests: React.FC<HomeAndTestsProps> = ({
                     {lang === 'hi' ? 'पूरा लेख पढ़ें →' : 'Read full guide →'}
                   </p>
                 </div>
-              </article>
+              </a>
             ))}
           </div>
         </section>

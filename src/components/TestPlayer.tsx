@@ -16,14 +16,17 @@ import {
   Bookmark,
   CheckCircle2,
   Clock,
+  Copy,
   Eraser,
   Home,
   Lock,
   RotateCcw,
+  Share2,
   XCircle,
 } from 'lucide-react';
 import { db } from '../lib/firebase';
 import { CURATED_TESTS_BY_ID } from '../data/curatedTests';
+import { EXAM_LANDING_BY_NAME } from '../data/examLandingPages';
 import { useSEO } from '../hooks/useSEO';
 import { Language, LocalAttempt, MockTest, TestResult, UserProfile } from '../types';
 
@@ -865,53 +868,113 @@ export const TestPlayer: React.FC<TestPlayerProps> = ({
 
         {/* Quantitative Breakdown */}
         {scoreSummary && (
-          <div className="mt-6 grid grid-cols-2 sm:grid-cols-5 gap-4">
-            <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800">
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                {lang === 'hi' ? 'अंतिम स्कोर' : 'Net Score'}
-              </p>
-              <p className="mt-1 font-mono-num text-2xl font-bold text-blue-900 dark:text-blue-400">
-                {scoreSummary.score}/{scoreSummary.maxScore}
-              </p>
+          <>
+            <div className="mt-6 grid grid-cols-2 sm:grid-cols-5 gap-4">
+              <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  {lang === 'hi' ? 'अंतिम स्कोर' : 'Net Score'}
+                </p>
+                <p className="mt-1 font-mono-num text-2xl font-bold text-blue-900 dark:text-blue-400">
+                  {scoreSummary.score}/{scoreSummary.maxScore}
+                </p>
+              </div>
+              <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  {lang === 'hi' ? 'एक्यूरेसी' : 'Accuracy'}
+                </p>
+                <p className="mt-1 font-mono-num text-2xl font-bold text-slate-950 dark:text-white">
+                  {scoreSummary.accuracy}%
+                </p>
+              </div>
+              <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  {lang === 'hi' ? 'सही उत्तर' : 'Correct'}
+                </p>
+                <p className="mt-1 font-mono-num text-2xl font-bold text-emerald-700 dark:text-emerald-400">
+                  {scoreSummary.correct}
+                </p>
+              </div>
+              <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  {lang === 'hi' ? 'गलत उत्तर' : 'Incorrect'}
+                </p>
+                <p className="mt-1 font-mono-num text-2xl font-bold text-red-700 dark:text-red-400">
+                  {scoreSummary.wrong}
+                  {scoreSummary.negativeDeduction > 0 && (
+                    <span className="text-xs font-normal ml-1">
+                      (-{scoreSummary.negativeDeduction})
+                    </span>
+                  )}
+                </p>
+              </div>
+              <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 col-span-2 sm:col-span-1">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  {lang === 'hi' ? 'छोड़े गए' : 'Skipped'}
+                </p>
+                <p className="mt-1 font-mono-num text-2xl font-bold text-slate-700 dark:text-slate-300">
+                  {scoreSummary.skipped}
+                </p>
+              </div>
             </div>
-            <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800">
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                {lang === 'hi' ? 'एक्यूरेसी' : 'Accuracy'}
-              </p>
-              <p className="mt-1 font-mono-num text-2xl font-bold text-slate-950 dark:text-white">
-                {scoreSummary.accuracy}%
-              </p>
-            </div>
-            <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800">
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                {lang === 'hi' ? 'सही उत्तर' : 'Correct'}
-              </p>
-              <p className="mt-1 font-mono-num text-2xl font-bold text-emerald-700 dark:text-emerald-400">
-                {scoreSummary.correct}
-              </p>
-            </div>
-            <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800">
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                {lang === 'hi' ? 'गलत उत्तर' : 'Incorrect'}
-              </p>
-              <p className="mt-1 font-mono-num text-2xl font-bold text-red-700 dark:text-red-400">
-                {scoreSummary.wrong}
-                {scoreSummary.negativeDeduction > 0 && (
-                  <span className="text-xs font-normal ml-1">
-                    (-{scoreSummary.negativeDeduction})
-                  </span>
-                )}
-              </p>
-            </div>
-            <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 col-span-2 sm:col-span-1">
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                {lang === 'hi' ? 'छोड़े गए' : 'Skipped'}
-              </p>
-              <p className="mt-1 font-mono-num text-2xl font-bold text-slate-700 dark:text-slate-300">
-                {scoreSummary.skipped}
-              </p>
-            </div>
-          </div>
+
+            {/* WhatsApp & Copy Score Share Bar */}
+            {(() => {
+              const examLanding = EXAM_LANDING_BY_NAME.get(
+                (testData.exam || '').trim().toLowerCase()
+              );
+              const shareTargetUrl = examLanding
+                ? `https://janzeducation.online${examLanding.slugPath}`
+                : 'https://janzeducation.online/dashboard.html';
+              const shareText = `मैंने Janz Education पर "${testData.title}" (${testData.exam}) मॉक टेस्ट में ${scoreSummary.score}/${scoreSummary.maxScore} अंक (${scoreSummary.accuracy}% सटीकता) हासिल किए!\n\nआप भी अपनी तैयारी जांचने के लिए फ्री मॉक टेस्ट दें:\n${shareTargetUrl}`;
+              const waHref = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+
+              return (
+                <div className="mt-5 pt-5 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <p className="text-xs text-slate-600 dark:text-slate-400">
+                    {lang === 'hi'
+                      ? 'अपने दोस्तों या स्टडी ग्रुप के साथ स्कोर शेयर करें और उन्हें चैलेंज करें:'
+                      : 'Share your scorecard with friends or study groups:'}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <a
+                      href={waHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 px-4 py-2 text-xs font-semibold text-white transition-colors whitespace-nowrap shrink-0"
+                    >
+                      <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>
+                        {lang === 'hi' ? 'WhatsApp पर स्कोर शेयर करें' : 'Share Score on WhatsApp'}
+                      </span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        try {
+                          await navigator.clipboard.writeText(shareText);
+                          onNotify(
+                            lang === 'hi'
+                              ? 'स्कोर टेक्स्ट कॉपी हो गया!'
+                              : 'Scorecard text copied!',
+                            'success'
+                          );
+                        } catch {
+                          onNotify(
+                            lang === 'hi' ? 'कॉपी करने में समस्या आई।' : 'Could not copy text.',
+                            'error'
+                          );
+                        }
+                      }}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+                    >
+                      <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>{lang === 'hi' ? 'कॉपी करें' : 'Copy'}</span>
+                    </button>
+                  </div>
+                </div>
+              );
+            })()}
+          </>
         )}
 
         {/* Attempt History Table */}

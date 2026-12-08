@@ -2,6 +2,146 @@ import { BlogPost } from '../types';
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: 'rpsc-2nd-grade-teacher-arts-sst-syllabus-exam-pattern',
+    urlPath: '/2026/05/01/rpsc-2nd-grade-teacher-arts-sst-syllabus-exam-pattern.html',
+    title: 'RPSC 2nd Grade Teacher (Arts & SST) Syllabus & Exam Pattern 2026: Paper-1 व Paper-2 की पूरी जानकारी',
+    description:
+      'RPSC वरिष्ठ अध्यापक (2nd Grade Teacher Arts / Social Science SST) 2026 का संपूर्ण सिलेबस, परीक्षा पैटर्न, -1/3 नेगेटिव मार्किंग नियम और विषयवार फ्री टॉपिक मॉक टेस्ट।',
+    keywords:
+      'RPSC 2nd Grade Syllabus 2026 in Hindi, 2nd Grade SST Exam Pattern, RPSC Senior Teacher Paper 1 GK Syllabus, 2nd Grade Arts Mock Test',
+    date: '2026-05-01',
+    displayDate: '01 मई 2026',
+    category: 'Teacher Exams',
+    tags: ['RPSC 2nd Grade', 'Arts & SST', 'Syllabus 2026', 'Rajasthan GK'],
+    author: 'Janz Education',
+    readTime: '6 मिनट',
+    coverImage: '/src/assets/images/rajasthan_exam_updates_1796444245733.jpg',
+    relatedExam: 'RPSC 2nd Grade Teacher (Arts & SST)',
+    sections: [
+      {
+        heading: 'RPSC 2nd Grade Teacher (वरिष्ठ अध्यापक) परीक्षा संरचना',
+        paragraphs: [
+          'राजस्थान लोक सेवा आयोग (RPSC) द्वारा आयोजित वरिष्ठ अध्यापक (ग्रेड-II) परीक्षा कुल 500 अंकों की होती है जिसमें दो अनिवार्य प्रश्नपत्र — Paper-1 (सामान्य ज्ञान व शिक्षा मनोविज्ञान) और Paper-2 (संबंधित विषय — जैसे सामाजिक विज्ञान SST या हिंदी) शामिल होते हैं।',
+          'दोनों प्रश्नपत्रों में न्यूनतम 40% अंक लाना अनिवार्य होता है और प्रत्येक गलत उत्तर पर 1/3 (-0.33) अंक की नकारात्मक अंकन (Negative Marking) लागू रहती है।',
+        ],
+        table: {
+          headers: ['प्रश्नपत्र', 'कुल प्रश्न', 'कुल अंक', 'समय अवधि'],
+          rows: [
+            ['Paper-1 (Rajasthan GK, Current & Psychology)', '100 प्रश्न', '200 अंक', '2 घंटे'],
+            ['Paper-2 (SST / Arts Subject + Teaching Methods)', '150 प्रश्न', '300 अंक', '2 घंटे 30 मिनट'],
+            ['कुल योग (Grand Total)', '250 प्रश्न', '500 अंक', '—'],
+          ],
+        },
+      },
+      {
+        heading: 'Paper-1: राजस्थान जीके व शिक्षा मनोविज्ञान का सिलेबस',
+        bullets: [
+          'राजस्थान का भौगोलिक, ऐतिहासिक, सांस्कृतिक एवं सामान्य ज्ञान (80 अंक): भौतिक प्रदेश, जलवायु, नदियाँ, 1857 की क्रांति, प्रजामंडल, एकीकरण, लोक देवता, संत संप्रदाय, दुर्ग व चित्रकला।',
+          'राजस्थान का समसामयिक ज्ञान (Current Affairs — 20 अंक): राज्य की प्रमुख योजनाएँ, खेल, पुरस्कार व आर्थिक समीक्षा।',
+          'विश्व एवं भारत का सामान्य ज्ञान (60 अंक): महाद्वीप, महासागर, भारतीय मानसून, संविधान, संसद व भारतीय अर्थव्यवस्था।',
+          'शिक्षा मनोविज्ञान (Educational Psychology — 40 अंक): अधिगम सिद्धांत (थॉर्नडाइक, स्किनर, कोहलर), जीन पियाजे, विकास, बुद्धि, व्यक्तित्व व अभिप्रेरणा।',
+        ],
+      },
+      {
+        heading: 'Paper-2: सामाजिक विज्ञान (Arts / SST) के 8 प्रमुख खंड',
+        bullets: [
+          'इतिहास (History): सिंधु घाटी सभ्यता, वैदिक काल, बौद्ध-जैन धर्म, मौर्य-गुप्त काल, राष्ट्रीय आंदोलन (1885–1947) तथा विश्व इतिहास (पुनर्जागरण, अमेरिकी व फ्रांसीसी क्रांति)।',
+          'भूगोल (Geography): पृथ्वी की गतियाँ, वायुमंडल, महासागरीय धाराएँ, भारत का भौतिक विभाजन, अपवाह तंत्र व मानसून।',
+          'राजनीति विज्ञान (Political Science): भारतीय संविधान, प्रस्तावना, मौलिक अधिकार, नीति निर्देशक तत्व, संसद, सर्वोच्च न्यायालय व पंचायती राज।',
+          'अर्थशास्त्र व समाजशास्त्र: राष्ट्रीय आय, माँग-पूर्ति, मुद्रास्फीति, RBI, प्राथमिक समूह, संस्कृतिकरण, वर्ण-आश्रम व सामाजिक परिवर्तन।',
+          'लोक प्रशासन, दर्शनशास्त्र एवं सामाजिक विज्ञान की शिक्षण विधियाँ (40 अंक)।',
+        ],
+        callout:
+          'रणनीति टिप: Janz Education पर RPSC 2nd Grade के सभी 6 प्रमुख विषयों के टॉपिक-वार वेरिफाइड मॉक टेस्ट (-0.33 नेगेटिव मार्किंग के साथ) उपलब्ध हैं — प्रतिदिन 2 टॉपिक टेस्ट हल कर अपनी सटीकता जाँचें।',
+      },
+    ],
+  },
+  {
+    slug: 'reet-2026-syllabus-exam-pattern-level-1-2',
+    urlPath: '/2026/05/02/reet-2026-syllabus-exam-pattern-level-1-2.html',
+    title: 'REET 2026 Syllabus & Exam Pattern (Level 1 & Level 2): पात्रता, विषय और तैयारी गाइड',
+    description:
+      'राजस्थान अध्यापक पात्रता परीक्षा (REET 2026) लेवल-1 व लेवल-2 (SST/Arts) का परीक्षा पैटर्न, न्यूनतम पासिंग अंक, CDP व RTE-2009 महत्वपूर्ण टॉपिक्स और फ्री मॉक टेस्ट।',
+    keywords:
+      'REET 2026 Syllabus in Hindi, REET Level 2 SST Exam Pattern, REET CDP Pedagogy Important Topics, REET Passing Marks',
+    date: '2026-05-02',
+    displayDate: '02 मई 2026',
+    category: 'Teacher Exams',
+    tags: ['REET 2026', 'Level 1 & 2', 'CDP', 'SST'],
+    author: 'Janz Education',
+    readTime: '5 मिनट',
+    coverImage: '/src/assets/images/hero_janz_study_1796444244809.jpg',
+    relatedExam: 'REET (Level 1 & 2 — Arts / SST)',
+    sections: [
+      {
+        heading: 'REET 2026 पात्रता परीक्षा पैटर्न (Level-1 व Level-2)',
+        paragraphs: [
+          'राजस्थान माध्यमिक शिक्षा बोर्ड (RBSE) द्वारा आयोजित REET पात्रता परीक्षा कक्षा 1 से 5 (Level-1) तथा कक्षा 6 से 8 (Level-2) के शिक्षक बनने हेतु आवश्यक पात्रता प्रदान करती है। इसका प्रमाण-पत्र आजीवन वैध रहता है और पात्रता परीक्षा में नेगेटिव मार्किंग नहीं होती।',
+        ],
+        table: {
+          headers: ['विषय खंड (Level-2 SST)', 'प्रश्नों की संख्या', 'अधिकतम अंक'],
+          rows: [
+            ['बाल विकास एवं शिक्षाशास्त्र (CDP)', '30 प्रश्न', '30 अंक'],
+            ['भाषा-I (हिंदी / अंग्रेजी / संस्कृत आदि)', '30 प्रश्न', '30 अंक'],
+            ['भाषा-II (अंग्रेजी / संस्कृत / उर्दू आदि)', '30 प्रश्न', '30 अंक'],
+            ['सामाजिक अध्ययन (SST — Arts)', '60 प्रश्न', '60 अंक'],
+            ['कुल योग (2 घंटे 30 मिनट)', '150 प्रश्न', '150 अंक'],
+          ],
+        },
+      },
+      {
+        heading: 'REET में 120+ अंक लाने के लिए हाई-वेटेज टॉपिक्स',
+        bullets: [
+          'बाल विकास (CDP): RTE अधिनियम 2009, NCF 2005, NEP 2020 (5+3+3+4 संरचना), पियाजे, वाइगोत्स्की, कोहलबर्ग, अधिगम अक्षमताएँ व सतत एवं व्यापक मूल्यांकन (CCE)।',
+          'सामाजिक अध्ययन (SST): राजस्थान की झीलें, वन्यजीव अभयारण्य, सिंचाई परियोजनाएँ, भक्ति-सूफी आंदोलन, मुगल प्रशासन, भारतीय संविधान व पंचायती राज।',
+          'भाषा खंड: अपठित गद्यांश-पद्यांश, संधि-समास, वाक्य शुद्धि और भाषा शिक्षण विधियाँ।',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'bstc-pre-deled-2026-syllabus-exam-pattern',
+    urlPath: '/2026/05/03/bstc-pre-deled-2026-syllabus-exam-pattern.html',
+    title: 'BSTC / Pre D.El.Ed 2026 Syllabus & Exam Pattern: 200 प्रश्न, विषयवार अंक और तैयारी रणनीति',
+    description:
+      'राजस्थान BSTC (Pre D.El.Ed) 2026 प्रवेश परीक्षा का पूरा सिलेबस, 600 अंकों का परीक्षा पैटर्न, बिना नेगेटिव मार्किंग रणनीति और फ्री राजस्थान जीके व शिक्षण अभिरुचि मॉक टेस्ट।',
+    keywords:
+      'BSTC 2026 Syllabus in Hindi, Pre D.El.Ed Exam Pattern 2026, BSTC Rajasthan GK Mock Test, BSTC Shikshan Abhiruchi',
+    date: '2026-05-03',
+    displayDate: '03 मई 2026',
+    category: 'Entrance Exams',
+    tags: ['BSTC 2026', 'Pre D.El.Ed', 'Rajasthan GK', 'Teaching Aptitude'],
+    author: 'Janz Education',
+    readTime: '4 मिनट',
+    coverImage: '/src/assets/images/rajasthan_exam_updates_1796444245733.jpg',
+    relatedExam: 'BSTC / Pre D.El.Ed',
+    sections: [
+      {
+        heading: 'BSTC / Pre D.El.Ed 2026 परीक्षा पैटर्न (600 अंक)',
+        paragraphs: [
+          '12वीं पास विद्यार्थियों के लिए प्राथमिक शिक्षक प्रशिक्षण (D.El.Ed) में प्रवेश हेतु आयोजित राजस्थान BSTC परीक्षा में कुल 200 बहुविकल्पीय प्रश्न (600 अंक) पूछे जाते हैं। इसमें कोई नेगेटिव मार्किंग नहीं होती।',
+        ],
+        table: {
+          headers: ['खंड (Section)', 'प्रश्न संख्या', 'कुल अंक'],
+          rows: [
+            ['खंड-अ: मानसिक योग्यता (Reasoning)', '50 प्रश्न', '150 अंक'],
+            ['खंड-ब: राजस्थान की सामान्य जानकारी (Rajasthan GK)', '50 प्रश्न', '150 अंक'],
+            ['खंड-स: शिक्षण अभिरुचि (Teaching Aptitude)', '50 प्रश्न', '150 अंक'],
+            ['खंड-द: अंग्रेजी (20) + हिंदी/संस्कृत (30)', '50 प्रश्न', '150 अंक'],
+          ],
+        },
+      },
+      {
+        heading: 'सरकारी DIET कॉलेज (450+ स्कोर) के लिए सटीक तैयारी टिप्स',
+        bullets: [
+          'शिक्षण अभिरुचि में सकारात्मक, छात्र-केंद्रित और लोकतांत्रिक दृष्टिकोण वाले विकल्प हमेशा पूरे अंक दिलाते हैं।',
+          'राजस्थान सामान्य ज्ञान में प्रमुख मेले, लोक कलाएँ, राज्य प्रतीक, स्थापत्य व नए जिलों की सीमाओं को मॉक टेस्ट के माध्यम से दोहराएँ।',
+          'चूँकि नेगेटिव मार्किंग नहीं है, इसलिए 3 घंटे में सभी 200 प्रश्न हल करना अनिवार्य रूप से सुनिश्चित करें।',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'mmu-et-2026-syllabus-and-exam-pattern',
     urlPath: '/2026/04/11/mmu-et-2026-syllabus-and-exam-pattern.html',
     title: 'MMU ET 2026 Syllabus & Exam Pattern: मारवाड़ मेडिकल यूनिवर्सिटी B.Sc Nursing एंट्रेंस एग्जाम की पूरी जानकारी',

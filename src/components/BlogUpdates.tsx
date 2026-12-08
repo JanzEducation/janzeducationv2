@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, ExternalLink, Search, Share2 } from 'lucide-react';
 import { BLOG_POSTS } from '../data/posts';
+import { EXAM_LANDING_BY_NAME } from '../data/examLandingPages';
 import { useSEO } from '../hooks/useSEO';
 import { Language } from '../types';
 
@@ -59,10 +60,15 @@ export const BlogUpdates: React.FC<BlogUpdatesProps> = ({
                 '@type': 'BlogPosting',
                 headline: activePost.title,
                 description: activePost.description,
+                image: `https://janzeducation.online${activePost.coverImage}`,
                 datePublished: activePost.date,
                 dateModified: activePost.date,
                 inLanguage: 'hi-IN',
                 keywords: activePost.keywords,
+                mainEntityOfPage: {
+                  '@type': 'WebPage',
+                  '@id': `https://janzeducation.online${activePost.urlPath}`,
+                },
                 author: {
                   '@type': 'Person',
                   name: activePost.author,
@@ -172,14 +178,27 @@ export const BlogUpdates: React.FC<BlogUpdatesProps> = ({
             <p className="text-xs text-slate-500 dark:text-slate-400">
               {activePost.tags.join(' · ')}
             </p>
-            <button
-              type="button"
-              onClick={handleShare}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
-            >
-              <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>{lang === 'hi' ? 'शेयर करें' : 'Share'}</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent(
+                  `${activePost.title}\n\nपूरी जानकारी और फ्री मॉक टेस्ट पढ़ें:\nhttps://janzeducation.online${activePost.urlPath}`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 px-3.5 py-2 text-xs font-semibold text-white transition-colors whitespace-nowrap shrink-0"
+              >
+                <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{lang === 'hi' ? 'WhatsApp पर शेयर करें' : 'Share on WhatsApp'}</span>
+              </a>
+              <button
+                type="button"
+                onClick={handleShare}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+              >
+                <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{lang === 'hi' ? 'लिंक कॉपी करें' : 'Copy Link'}</span>
+              </button>
+            </div>
           </div>
         </header>
 
@@ -298,28 +317,43 @@ export const BlogUpdates: React.FC<BlogUpdatesProps> = ({
         </div>
 
         {/* Practice CTA */}
-        <div className="mt-12 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h3 className="font-display text-lg font-bold text-slate-950 dark:text-white">
-              {lang === 'hi'
-                ? 'इस परीक्षा के निशुल्क मॉक टेस्ट हल करें'
-                : 'Practice Free Mock Tests for This Exam'}
-            </h3>
-            <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-              {lang === 'hi'
-                ? 'लाइव टाइमर, Question Palette और तुरंत एनालिसिस के साथ अपनी तैयारी जांचें।'
-                : 'Test your readiness with CBT timers, negative marking, and instant score analysis.'}
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('/dashboard.html')}
-            className="inline-flex items-center gap-2 rounded-lg bg-blue-900 dark:bg-blue-600 px-5 py-3 text-xs font-semibold text-white hover:bg-blue-800 whitespace-nowrap shrink-0"
-          >
-            <span>{lang === 'hi' ? 'मॉक टेस्ट खोलें' : 'Explore Mock Tests'}</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </button>
-        </div>
+        {(() => {
+          const matchedExam = activePost.relatedExam
+            ? EXAM_LANDING_BY_NAME.get(activePost.relatedExam.toLowerCase())
+            : undefined;
+          const targetHref = matchedExam ? matchedExam.slugPath : '/dashboard.html';
+          return (
+            <div className="mt-12 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h3 className="font-display text-lg font-bold text-slate-950 dark:text-white">
+                  {matchedExam
+                    ? lang === 'hi'
+                      ? `${matchedExam.shortLabelHi} के निशुल्क टॉपिक-वार मॉक टेस्ट हल करें`
+                      : `Practice Free ${matchedExam.shortLabelEn} Mock Tests`
+                    : lang === 'hi'
+                      ? 'इस परीक्षा के निशुल्क मॉक टेस्ट हल करें'
+                      : 'Practice Free Mock Tests for This Exam'}
+                </h3>
+                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+                  {lang === 'hi'
+                    ? 'लाइव टाइमर, Question Palette और तुरंत एनालिसिस के साथ अपनी तैयारी जांचें।'
+                    : 'Test your readiness with CBT timers, negative marking, and instant score analysis.'}
+                </p>
+              </div>
+              <a
+                href={targetHref}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(targetHref);
+                }}
+                className="inline-flex items-center gap-2 rounded-lg bg-blue-900 dark:bg-blue-600 px-5 py-3 text-xs font-semibold text-white hover:bg-blue-800 whitespace-nowrap shrink-0"
+              >
+                <span>{lang === 'hi' ? 'मॉक टेस्ट खोलें' : 'Explore Mock Tests'}</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </div>
+          );
+        })()}
       </article>
     );
   }
@@ -386,10 +420,14 @@ export const BlogUpdates: React.FC<BlogUpdatesProps> = ({
       {/* Articles Grid */}
       <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredPosts.map((post) => (
-          <article
+          <a
             key={post.slug}
-            onClick={() => onNavigate(post.urlPath)}
-            className="group cursor-pointer rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden hover:border-blue-400 dark:hover:border-blue-600 transition-colors flex flex-col"
+            href={post.urlPath}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate(post.urlPath);
+            }}
+            className="group rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden hover:border-blue-400 dark:hover:border-blue-600 transition-colors flex flex-col"
           >
             <div className="aspect-[4/3] w-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
               <img
@@ -415,7 +453,7 @@ export const BlogUpdates: React.FC<BlogUpdatesProps> = ({
                 {lang === 'hi' ? 'पूरा लेख पढ़ें →' : 'Read full article →'}
               </p>
             </div>
-          </article>
+          </a>
         ))}
       </div>
     </div>

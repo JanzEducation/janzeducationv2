@@ -6,9 +6,11 @@ import { auth, db } from './lib/firebase';
 import { getFreePreviewTestIds, verifyAdminAccess } from './lib/testAccess';
 import { BLOG_POSTS } from './data/posts';
 import { CURATED_TESTS } from './data/curatedTests';
+import { EXAM_LANDING_BY_PATH } from './data/examLandingPages';
 import { Language, LocalAttempt, MockTest, UserProfile } from './types';
 import { Layout } from './components/Layout';
 import { HomeAndTests } from './components/HomeAndTests';
+import { ExamLandingPage } from './components/ExamLandingPage';
 import { TestPlayer } from './components/TestPlayer';
 import { BlogUpdates } from './components/BlogUpdates';
 import { AdminPanel } from './components/AdminPanel';
@@ -215,6 +217,7 @@ export default function App() {
   const isTestPlayerRoute = Boolean(activeTestId) && (isLegacyTestPlayer || isCleanTestPlayer);
 
   const matchedArticleSlug = matchBlogSlug(cleanPath);
+  const matchedExamLanding = EXAM_LANDING_BY_PATH.get(cleanPath.toLowerCase());
 
   const renderPage = () => {
     if (isTestPlayerRoute) {
@@ -229,6 +232,20 @@ export default function App() {
           onNavigate={navigate}
           onTestCompleted={handleTestCompleted}
           onNotify={notify}
+        />
+      );
+    }
+
+    if (matchedExamLanding) {
+      return (
+        <ExamLandingPage
+          config={matchedExamLanding}
+          tests={allTests}
+          attemptedIds={attemptedIds}
+          freeTestIds={freeTestIds}
+          user={user}
+          lang={lang}
+          onNavigate={navigate}
         />
       );
     }
